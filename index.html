@@ -1,12 +1,23 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>數位領航電腦教室｜從零開始的電腦與資訊教學</title>
-  <meta name="description" content="專為初學者與進修者設計的電腦教學平台，涵蓋電腦基礎操作、Office 辦公效率、網頁程式設計與 AI 工具應用。" />
+  <title>數位領航電腦教室｜Notion · N8N · Canva · Google Apps Script 實戰教學</title>
+  <meta name="description" content="專注於 Notion、N8N、Canva 與 Google Apps Script 的實戰教學平台，從數位筆記、視覺設計到自動化工作流一次掌握。" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css" />
 </head>
+
 <body>
 
   <!-- Header -->
@@ -14,7 +25,8 @@
     <div class="container nav-inner">
       <a href="#" class="brand">
         <span class="brand-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
             <line x1="8" y1="21" x2="16" y2="21"></line>
             <line x1="12" y1="17" x2="12" y2="21"></line>
@@ -23,15 +35,34 @@
         數位領航電腦教室
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="切換選單">☰</button>
+      <div class="nav-right">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#categories">課程項目</a></li>
+          <li><a href="#tutorials">精選教學</a></li>
+          <li><a href="#path">學習路線</a></li>
+          <li><a href="#faq">常見問題</a></li>
+          <li><a href="#tutorials" class="nav-cta">開始學習</a></li>
+        </ul>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#categories">課程分類</a></li>
-        <li><a href="#tutorials">熱門教學</a></li>
-        <li><a href="#path">學習路線</a></li>
-        <li><a href="#faq">常見問題</a></li>
-        <li><a href="#tutorials" class="nav-cta">開始學習</a></li>
-      </ul>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色模式" aria-pressed="false" title="切換明亮 / 黑暗模式">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="切換選單">☰</button>
+      </div>
     </div>
   </header>
 
@@ -40,23 +71,23 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="hero-badge">零基礎友善 · 圖文步驟教學</span>
-          <h1>讓每個人都能輕鬆上手的<span>電腦實戰教學</span></h1>
+          <span class="hero-badge">零基礎友善 · 工具實戰與自動化教學</span>
+          <h1>用<span>數位工具與自動化</span>打造高效率工作流</h1>
           <p>
-            無論你是剛接觸電腦的新手、想提升職場效率的上班族，還是準備踏入程式與 AI 領域的學習者，這裡都有系統化的免費教學等你探索。
+            精選 Notion、N8N、Canva 與 Google Apps Script 四大熱門主題，從知識整理、視覺設計到跨平台自動化串接，帶你一步步實作上手。
           </p>
           <div class="hero-actions">
-            <a href="#tutorials" class="btn btn-primary">瀏覽熱門課程</a>
+            <a href="#tutorials" class="btn btn-primary">瀏覽精選課程</a>
             <a href="#path" class="btn btn-outline">查看學習路線</a>
           </div>
           <div class="hero-stats">
             <div class="stat-item">
-              <strong>50+</strong>
-              <span>精選圖文單元</span>
+              <strong>4 大工具</strong>
+              <span>知識、設計與自動化</span>
             </div>
             <div class="stat-item">
-              <strong>4 大領域</strong>
-              <span>從基礎到進階</span>
+              <strong>實戰導向</strong>
+              <span>步驟拆解即學即用</span>
             </div>
             <div class="stat-item">
               <strong>100% 免費</strong>
@@ -98,58 +129,60 @@
     <section id="categories">
       <div class="container">
         <div class="section-head">
-          <h2>四大核心學習領域</h2>
-          <p>依照你的需求選擇主題，點擊卡片即可篩選對應的精選教學課程。</p>
+          <h2>四大核心課程項目</h2>
+          <p>依照你的學習目標選擇主題，點擊卡片即可篩選對應的實戰教學課程。</p>
         </div>
 
         <div class="cat-grid">
-          <div class="cat-card" data-filter="basic">
+          <div class="cat-card" data-filter="notion">
             <div class="cat-icon">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="4" width="20" height="14" rx="2"></rect>
-                <path d="M6 20h12"></path>
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
               </svg>
             </div>
-            <h3>電腦基礎入門</h3>
-            <p>認識作業系統、檔案管理、常用快捷鍵與雲端備份觀念。</p>
+            <h3>Notion</h3>
+            <p>打造個人知識庫、專案看板、關聯資料庫與團隊協作空間。</p>
             <span class="cat-meta">查看課程 →</span>
           </div>
 
-          <div class="cat-card" data-filter="office">
+          <div class="cat-card" data-filter="n8n">
             <div class="cat-icon">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="8" y1="13" x2="16" y2="13"></line>
-                <line x1="8" y1="17" x2="16" y2="17"></line>
+                <circle cx="6" cy="6" r="3"></circle>
+                <circle cx="18" cy="6" r="3"></circle>
+                <circle cx="12" cy="18" r="3"></circle>
+                <path d="M8.5 7.5L11 15"></path>
+                <path d="M15.5 7.5L13 15"></path>
               </svg>
             </div>
-            <h3>Office 辦公應用</h3>
-            <p>Word 排版、Excel 函數報表與 PowerPoint 簡報設計技巧。</p>
+            <h3>N8N</h3>
+            <p>視覺化節點工作流引擎，串接 Webhook、API 與 AI 自動化任務。</p>
             <span class="cat-meta">查看課程 →</span>
           </div>
 
-          <div class="cat-card" data-filter="code">
+          <div class="cat-card" data-filter="canva">
+            <div class="cat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+            </div>
+            <h3>Canva</h3>
+            <p>零設計基礎也能快速製作簡報、社群貼文、海報與品牌視覺。</p>
+            <span class="cat-meta">查看課程 →</span>
+          </div>
+
+          <div class="cat-card" data-filter="gas">
             <div class="cat-icon">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="16 18 22 12 16 6"></polyline>
                 <polyline points="8 6 2 12 8 18"></polyline>
               </svg>
             </div>
-            <h3>程式與網頁設計</h3>
-            <p>從 HTML/CSS 到 Python 基礎語法，培養邏輯與實作能力。</p>
-            <span class="cat-meta">查看課程 →</span>
-          </div>
-
-          <div class="cat-card" data-filter="ai">
-            <div class="cat-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"></path>
-                <path d="M16 14H8a4 4 0 0 0-4 4v2h16v-2a4 4 0 0 0-4-4z"></path>
-              </svg>
-            </div>
-            <h3>網路安全與 AI</h3>
-            <p>防範網路釣魚、密碼管理，並學會善用 AI 工具提升生產力。</p>
+            <h3>Google Apps Script</h3>
+            <p>用 JavaScript 自動化處理試算表、Google 表單、Gmail 與日曆。</p>
             <span class="cat-meta">查看課程 →</span>
           </div>
         </div>
@@ -160,77 +193,77 @@
     <section id="tutorials" class="tutorials-section">
       <div class="container">
         <div class="section-head">
-          <h2>熱門電腦教學課程</h2>
-          <p>挑選一門感興趣的課程，點擊「查看大綱」即可預覽單元內容。</p>
+          <h2>精選實戰教學課程</h2>
+          <p>挑選一門感興趣的課程，點擊「查看課程大綱」即可預覽單元內容。</p>
         </div>
 
         <div class="filter-bar" role="tablist" aria-label="課程分類篩選">
           <button class="filter-btn active" data-category="all">全部課程</button>
-          <button class="filter-btn" data-category="basic">基礎入門</button>
-          <button class="filter-btn" data-category="office">辦公軟體</button>
-          <button class="filter-btn" data-category="code">程式網頁</button>
-          <button class="filter-btn" data-category="ai">資安與 AI</button>
+          <button class="filter-btn" data-category="notion">Notion</button>
+          <button class="filter-btn" data-category="n8n">N8N</button>
+          <button class="filter-btn" data-category="canva">Canva</button>
+          <button class="filter-btn" data-category="gas">Google Apps Script</button>
         </div>
 
         <div class="course-grid" id="courseGrid">
-          <article class="course-card" data-category="basic">
+          <article class="course-card" data-category="notion">
             <div class="course-top">
-              <span class="level-badge">初學者</span>
-              <span class="duration">約 30 分鐘</span>
-            </div>
-            <h3>Windows 檔案管理與效率快捷鍵</h3>
-            <p>學會資料夾分類原則、快速搜尋技巧，以及 15 個每天必用的鍵盤快捷鍵。</p>
-            <button class="course-btn" data-course="win">查看課程大綱</button>
-          </article>
-
-          <article class="course-card" data-category="office">
-            <div class="course-top">
-              <span class="level-badge">實用技能</span>
-              <span class="duration">約 45 分鐘</span>
-            </div>
-            <h3>Excel 常用函數與表格整理</h3>
-            <p>掌握 SUM、IF、XLOOKUP 等核心函數，告別重複手動複製貼上的日子。</p>
-            <button class="course-btn" data-course="excel">查看課程大綱</button>
-          </article>
-
-          <article class="course-card" data-category="code">
-            <div class="course-top">
-              <span class="level-badge">入門實作</span>
-              <span class="duration">約 60 分鐘</span>
-            </div>
-            <h3>HTML 與 CSS 網頁設計入門</h3>
-            <p>從零撰寫網頁結構與版面樣式，完成屬於自己的個人簡介網頁。</p>
-            <button class="course-btn" data-course="html">查看課程大綱</button>
-          </article>
-
-          <article class="course-card" data-category="office">
-            <div class="course-top">
-              <span class="level-badge">職場必備</span>
+              <span class="level-badge">Notion · 入門</span>
               <span class="duration">約 40 分鐘</span>
             </div>
-            <h3>Word 長文件排版與目錄自動生成</h3>
-            <p>一次搞定樣式設定、頁首頁尾與自動目錄，報告與企劃書不再跑版。</p>
-            <button class="course-btn" data-course="word">查看課程大綱</button>
+            <h3>Notion 資料庫與知識管理實戰</h3>
+            <p>從頁面排版、Database 關聯與 Rollup 統計，打造屬於自己的第二大腦與任務看板。</p>
+            <button class="course-btn" data-course="notion1">查看課程大綱</button>
           </article>
 
-          <article class="course-card" data-category="code">
+          <article class="course-card" data-category="n8n">
             <div class="course-top">
-              <span class="level-badge">進階探索</span>
+              <span class="level-badge">N8N · 基礎</span>
               <span class="duration">約 50 分鐘</span>
             </div>
-            <h3>Git 版本控制基礎觀念</h3>
-            <p>了解程式碼備份與版本追蹤機制，學會 init、add、commit 等基本指令。</p>
-            <button class="course-btn" data-course="git">查看課程大綱</button>
+            <h3>N8N 視覺化自動化工作流入門</h3>
+            <p>認識 Trigger、Webhook 與 HTTP Request 節點，輕鬆串接不同服務自動執行重複工作。</p>
+            <button class="course-btn" data-course="n8n1">查看課程大綱</button>
           </article>
 
-          <article class="course-card" data-category="ai">
+          <article class="course-card" data-category="canva">
             <div class="course-top">
-              <span class="level-badge">現代素養</span>
+              <span class="level-badge">Canva · 實作</span>
               <span class="duration">約 35 分鐘</span>
             </div>
-            <h3>網路資安防護與 AI 提問技巧</h3>
-            <p>建立安全密碼與雙重驗證習慣，並學會撰寫精準提示詞讓 AI 成為好幫手。</p>
-            <button class="course-btn" data-course="ai">查看課程大綱</button>
+            <h3>Canva 視覺排版與簡報設計技巧</h3>
+            <p>掌握構圖對齊、配色與字體搭配原則，快速產出高質感簡報、海報與社群圖卡。</p>
+            <button class="course-btn" data-course="canva1">查看課程大綱</button>
+          </article>
+
+          <article class="course-card" data-category="gas">
+            <div class="course-top">
+              <span class="level-badge">Apps Script · 入門</span>
+              <span class="duration">約 45 分鐘</span>
+            </div>
+            <h3>Google Apps Script 試算表自動化</h3>
+            <p>學會讀寫 Google Sheets 儲存格、建立自訂選單，並透過 Gmail 自動寄送通知信。</p>
+            <button class="course-btn" data-course="gas1">查看課程大綱</button>
+          </article>
+
+          <article class="course-card" data-category="n8n">
+            <div class="course-top">
+              <span class="level-badge">N8N · 進階</span>
+              <span class="duration">約 60 分鐘</span>
+            </div>
+            <h3>N8N × Notion × AI 自動摘要機器人</h3>
+            <p>將表單或訊息自動送交 AI 整理重點，並即時寫入 Notion 資料庫完成自動歸檔。</p>
+            <button class="course-btn" data-course="n8n2">查看課程大綱</button>
+          </article>
+
+          <article class="course-card" data-category="gas">
+            <div class="course-top">
+              <span class="level-badge">Apps Script · 應用</span>
+              <span class="duration">約 50 分鐘</span>
+            </div>
+            <h3>Google 表單自動套版產生 PDF 報表</h3>
+            <p>結合 Google 表單與文件範本，填寫送出後自動產生 PDF 並寄送給指定收件人。</p>
+            <button class="course-btn" data-course="gas2">查看課程大綱</button>
           </article>
         </div>
       </div>
@@ -240,25 +273,25 @@
     <section id="path">
       <div class="container">
         <div class="section-head">
-          <h2>三步驟打造你的數位能力</h2>
-          <p>不需要一次學完所有知識，跟著節奏一步步累積實力。</p>
+          <h2>三步驟掌握數位工具與自動化</h2>
+          <p>從資料整理、視覺呈現到流程自動化，循序漸進打造高效工作系統。</p>
         </div>
 
         <div class="steps-grid">
           <div class="step-card">
             <div class="step-num">1</div>
-            <h3>打好電腦操作基礎</h3>
-            <p>熟悉作業系統介面、檔案結構與滑鼠鍵盤操作，建立操作自信。</p>
+            <h3>建立內容與視覺基礎</h3>
+            <p>先用 <strong>Notion</strong> 整理筆記與專案資料庫，再透過 <strong>Canva</strong> 快速產出吸睛的簡報與視覺素材。</p>
           </div>
           <div class="step-card">
             <div class="step-num">2</div>
-            <h3>掌握日常辦公軟體</h3>
-            <p>學習文書排版、試算表分析與簡報製作，直接應用在課業與工作。</p>
+            <h3>學會 Google 雲端自動化</h3>
+            <p>使用 <strong>Google Apps Script</strong> 串聯試算表、表單與 Gmail，消除日常繁瑣的複製貼上作業。</p>
           </div>
           <div class="step-card">
             <div class="step-num">3</div>
-            <h3>邁向程式與 AI 應用</h3>
-            <p>嘗試網頁設計、版本控制與自動化工具，開啟更多創作與職涯可能。</p>
+            <h3>打造跨平台智慧工作流</h3>
+            <p>運用 <strong>N8N</strong> 串接各式線上服務與 AI 工具，讓自動化流程 24 小時穩定為你運作。</p>
           </div>
         </div>
       </div>
@@ -271,29 +304,30 @@
           <h2 style="margin-bottom: 20px;">常見問題 FAQ</h2>
           <div class="faq-list">
             <div class="faq-item open">
-              <button class="faq-question">完全沒有電腦基礎也能學嗎？<span>＋</span></button>
+              <button class="faq-question">沒有程式基礎也能學 N8N 與 Google Apps Script 嗎？<span>＋</span></button>
               <div class="faq-answer">
-                可以！我們的「基礎入門」系列專為初學者設計，每個步驟都有清楚說明，建議依照學習路線從第一階段開始。
+                可以！N8N 採用視覺化拖拉節點設計，不需要大量手寫程式碼；Google Apps Script 課程也會從實際範例修改開始，帶你一步步理解邏輯。
               </div>
             </div>
             <div class="faq-item">
-              <button class="faq-question">需要購買昂貴的軟體才能練習嗎？<span>＋</span></button>
+              <button class="faq-question">這四項工具都需要付費才能練習嗎？<span>＋</span></button>
               <div class="faq-answer">
-                不需要。網頁設計只需要系統內建的瀏覽器與免費編輯器（如 VS Code），許多辦公練習也可使用免費線上文書工具。
+                不需要。Notion、Canva 與 Google Apps Script 皆提供免費版即可完成課程實作；N8N 也可在本機免費運行練習。
               </div>
             </div>
             <div class="faq-item">
-              <button class="faq-question">課程內容會定期更新嗎？<span>＋</span></button>
+              <button class="faq-question">建議先從哪一門課程開始學習？<span>＋</span></button>
               <div class="faq-answer">
-                會的，我們會持續補充最新的系統介面截圖、快捷鍵整理以及實用的 AI 應用教學。
+                若想先改善日常整理與簡報效率，推薦從 <strong>Notion</strong> 或 <strong>Canva</strong> 入手；若已經有重複性的表單與資料處理需求，可以直接學習
+                <strong>Google Apps Script</strong> 或 <strong>N8N</strong>。
               </div>
             </div>
           </div>
         </div>
 
         <div class="newsletter-box">
-          <h3>訂閱每週電腦小教室</h3>
-          <p>每週精選一篇實用技巧（快捷鍵、Excel 密技或 AI 工具）寄到你的信箱。</p>
+          <h3>訂閱每週自動化與工具小教室</h3>
+          <p>每週精選一篇 Notion 模板、Canva 設計技巧、N8N 或 Apps Script 實戰範例寄到你的信箱。</p>
           <form class="newsletter-form" id="newsletterForm">
             <input type="email" id="emailInput" placeholder="請輸入你的 Email（例如：user@example.com）" required />
             <button type="submit" class="btn btn-primary" style="width: 100%;">免費訂閱</button>
@@ -307,10 +341,10 @@
   <!-- Footer -->
   <footer>
     <div class="container footer-inner">
-      <div>© 2026 數位領航電腦教室 · 讓科技學習更簡單</div>
+      <div>© 2026 數位領航電腦教室 · Notion · N8N · Canva · Google Apps Script</div>
       <div class="footer-links">
-        <a href="#categories">課程分類</a>
-        <a href="#tutorials">熱門教學</a>
+        <a href="#categories">課程項目</a>
+        <a href="#tutorials">精選教學</a>
         <a href="#faq">常見問題</a>
       </div>
     </div>
@@ -329,4 +363,5 @@
 
   <script src="js/script.js"></script>
 </body>
+
 </html>
