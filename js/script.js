@@ -55,7 +55,8 @@ function applyFilter(category) {
     btn.classList.toggle('active', btn.dataset.category === category);
   });
   courseCards.forEach(card => {
-    const match = category === 'all' || card.dataset.category === category;
+    const categories = (card.dataset.category || '').split(/\s+/);
+    const match = category === 'all' || categories.includes(category);
     card.style.display = match ? 'flex' : 'none';
   });
 }
@@ -133,6 +134,16 @@ const courseDetails = {
       '單元 2：監聽 Google 表單送出事件 (onFormSubmit) 取得回覆內容',
       '單元 3：自動複製範本、替換文字內容並轉換匯出為 PDF',
       '單元 4：將產出的 PDF 歸檔至雲端硬碟並作為附件自動寄出'
+    ]
+  },
+  linebot1: {
+    title: 'LINE BOT 自動化機器人實戰（N8N / GAS）',
+    meta: 'N8N / Google Apps Script · 約 75 分鐘',
+    units: [
+      '單元 1：申請 LINE Developers 帳號、建立 Messaging API 與取得 Channel Token',
+      '單元 2：設定 Webhook 串接 N8N 工作流或 Google Apps Script Web App',
+      '單元 3：實作關鍵字自動回覆、Flex Message 卡片與圖文選單互動',
+      '單元 4：整合 Google Sheets 紀錄訊息與主動推播通知進階應用'
     ]
   }
 };
