@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript 核心語法教學｜變數 · 函式 · DOM 操作與事件</title>
+  <meta name="description" content="從零學習 JavaScript 核心語法：變數與資料型別、函式與條件判斷、DOM 元素選取、事件監聽與動態互動實作。" />
+
+  <!-- Open Graph (OG) -->
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="JavaScript 核心語法教學｜數位領航電腦教室" />
+  <meta property="og:description" content="掌握 JavaScript 變數、函式、DOM 操作與事件監聽互動實戰。" />
+  <meta property="og:url" content="https://qweasd0110-collab.github.io/html/js/" />
+  <meta property="og:image" content="https://qweasd0110-collab.github.io/html/images/og-cover.png" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) { }
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    /* 冷色系 3：靛藍紫羅蘭（Indigo / Violet） */
+    :root {
+      --bg: #eef2ff;
+      --surface: #ffffff;
+      --surface-alt: #e0e7ff;
+      --header-bg: rgba(238, 242, 255, 0.9);
+      --text: #17163b;
+      --text-muted: #4e4d7a;
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --primary-soft: #e0e7ff;
+      --badge-text: #3730a3;
+      --accent: #7c3aed;
+      --border: #c7d2fe;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c0b24;
+      --surface: #151438;
+      --surface-alt: #1e1c4d;
+      --header-bg: rgba(12, 11, 36, 0.88);
+      --text: #eef2ff;
+      --text-muted: #b0b3e6;
+      --primary: #818cf8;
+      --primary-dark: #6366f1;
+      --primary-soft: rgba(129, 140, 248, 0.16);
+      --badge-text: #a5b4fc;
+      --accent: #a78bfa;
+      --border: #2a2866;
+    }
+
+    .btn-primary,
+    .nav-cta:hover,
+    .theme-toggle:hover {
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.26);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 10px 22px rgba(79, 70, 229, 0.34);
+    }
+
+    .sub-hero {
+      padding: 60px 0 44px;
+      background: radial-gradient(circle at 85% 15%, rgba(79, 70, 229, 0.15), transparent 45%),
+        linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sub-hero h1 {
+      font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+      line-height: 1.25;
+      margin: 12px 0 14px;
+    }
+
+    .sub-hero h1 span {
+      color: var(--primary);
+    }
+
+    .sub-hero p {
+      color: var(--text-muted);
+      max-width: 680px;
+      font-size: 1.02rem;
+    }
+
+    .wt-section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wt-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .wt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .wt-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wt-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .wt-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .wt-card p,
+    .wt-card li {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .wt-list {
+      padding-left: 20px;
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .wt-code {
+      background: #1e1b18;
+      color: #f8fafc;
+      padding: 16px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      border: 1px solid var(--border);
+    }
+
+    .nav-links a.active-page {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .js-demo-box {
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .js-demo-box.highlighted {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .js-status {
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .js-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .js-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.94rem;
+      margin-top: 10px;
+    }
+
+    .js-echo {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .wt-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.92rem;
+    }
+
+    .wt-table th,
+    .wt-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .wt-table th {
+      color: var(--primary);
+      font-weight: 700;
+      background: var(--primary-soft);
+    }
+
+    .wt-tip {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </span>
+        數位領航電腦教室
+      </a>
+
+      <nav class="nav-right" aria-label="主導覽列">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="../index.html">回首頁</a></li>
+          <li><a href="../web-tutorial.html">教學總覽</a></li>
+          <li><a href="../html/index.html">HTML</a></li>
+          <li><a href="../css/index.html">CSS</a></li>
+          <li><a href="index.html" class="active-page">JavaScript</a></li>
+          <li><a href="../web-tutorial.html" class="nav-cta">回到教學總覽</a></li>
+        </ul>
+
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色模式" aria-pressed="false"
+          title="切換明亮 / 黑暗模式">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="切換選單">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="sub-hero">
+      <div class="container">
+        <span class="hero-badge">三大核心語法 · 03</span>
+        <h1><span>JavaScript</span>：網頁的互動邏輯與靈魂</h1>
+        <p>JavaScript 讓靜態頁面動起來，能夠回應點擊、表單輸入、控制畫面元素（DOM）以及串接 API 資料。</p>
+        <div class="wt-tip" style="max-width: 680px; margin-top: 16px;">
+          💡 <strong>實作提示：</strong>在 Chrome 瀏覽器按 <code>F12</code> → 切換到 <strong>Console</strong> 分頁，即可直接查看本頁 <code>script.js</code> 的 JavaScript 執行結果！
+        </div>
+
+        <figure style="margin-top: 20px; max-width: 920px;">
+          <img src="../images/js-console-demo.png" alt="Chrome 按 F12 開啟 Console 分頁查看 JavaScript 執行結果示範"
+            style="width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--shadow-md);" />
+          <figcaption style="margin-top: 8px; font-size: 0.86rem; color: var(--text-muted);">
+            圖示：開啟 Chrome 開發者工具（F12）切換至 Console，即可依章節檢視 <code>script.js</code> 的分組輸出結果。
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wt-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>1. <code>let</code> 與 <code>const</code> 的差別與使用情境</h2>
+          <p>兩者皆為區塊作用域（Block Scope，只在 <code>{ }</code> 內有效），核心差別在於<strong>是否允許重新賦值</strong>。</p>
+        </div>
+
+        <div class="wt-grid">
+          <article class="wt-card">
+            <h3>核心差別對照</h3>
+            <table class="wt-table">
+              <thead>
+                <tr>
+                  <th>比較項目</th>
+                  <th><code>const</code></th>
+                  <th><code>let</code></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>重新賦值</strong></td>
+                  <td>❌ 不可重新賦值</td>
+                  <td>✅ 可隨時重新賦值</td>
+                </tr>
+                <tr>
+                  <td><strong>初始值</strong></td>
+                  <td>宣告時必須給定初始值</td>
+                  <td>可先宣告，稍後再賦值</td>
+                </tr>
+                <tr>
+                  <td><strong>物件／陣列</strong></td>
+                  <td>不可換成新物件，但可改內部屬性</td>
+                  <td>內外皆可修改</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="wt-tip">
+              <strong>使用情境建議：</strong><br />
+              • <strong><code>const</code></strong>：適合固定參照（如 DOM 元素 <code>themeToggle</code>、設定物件、固定函式）。<br />
+              • <strong><code>let</code></strong>：適合會隨操作變動的值（如點擊計數器 <code>clickCount</code>、迴圈索引、當前狀態）。
+            </div>
+          </article>
+
+          <pre class="wt-code">// ✅ const：固定參照（DOM 元素、網站名稱）
+const siteName = '數位領航電腦教室';
+const countBtn = document.querySelector('#jsCountBtn');
+// siteName = '其他名稱'; // ❌ 會報錯 TypeError
+
+// ✅ let：會隨互動改變數值（計數器、狀態）
+let clickCount = 0;
+clickCount += 1; // ✅ 允許重新賦值
+
+function greet(name) {
+  return `歡迎來到 ${name}！`;
+}</pre>
+        </div>
+
+        <div class="wt-grid" style="margin-top: 24px;">
+          <article class="wt-card">
+            <h3><code>var</code> · <code>let</code> · <code>const</code> 實戰程式碼說明</h3>
+            <ul class="wt-list">
+              <li>
+                <strong><code>var</code>（函式作用域，舊式寫法）</strong>：在整個函式內有效，<strong>允許重複宣告</strong>並直接覆蓋前面的值（如兩次 <code>var message</code>），容易不小心蓋掉變數，現代開發建議避免使用。
+              </li>
+              <li>
+                <strong><code>let</code>（區塊作用域）</strong>：同一區塊內<strong>不可重複宣告</strong>（寫第二次 <code>let score = 5</code> 會直接報錯），但可以自由<strong>重新賦值</strong>（如 <code>score += 10</code>、<code>score = 10</code>），適合分數、計數器等會變動的值。
+              </li>
+              <li>
+                <strong><code>const</code>（區塊作用域）</strong>：不可重複宣告，也<strong>不可重新指派</strong>（<code>user = "Bob"</code> 會報錯），適合固定設定或不需要替換的參考值。
+              </li>
+            </ul>
+          </article>
+
+          <pre class="wt-code">// 1. var：函式作用域，允許重複宣告並覆蓋前面的值
+function sayHello() {
+  var message = "Hello";
+  console.log(message); // 輸出：Hello
+
+  var message = "Hi";   // 重複宣告，會覆蓋前面的值
+  console.log(message); // 輸出：Hi
+}
+sayHello();
+
+// 2. let：區塊作用域，不可重複宣告，但可重新賦值
+let score = 0;
+// let score = 5;       // ❌ 會報錯，因為 score 已經被宣告過了
+score += 10;            // 等同於 score = score + 10
+score += 5;
+score = 10;
+console.log("分數:", score); // 輸出：分數: 10
+
+// 3. const：區塊作用域，適合不需要重新指派的設定或參考
+const user = "Alice";
+// user = "Bob";        // ❌ 會報錯，const 不可重新賦值
+console.log("使用者:", user); // 輸出：使用者: Alice</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="wt-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>2. DOM 操作與事件監聽（實戰互動）</h2>
+          <p>透過「選取元素 → 監聽事件 → 更新畫面」三步驟，完成網頁點擊與輸入互動。</p>
+        </div>
+
+        <div class="wt-grid">
+          <article class="wt-card">
+            <h3>即時互動實驗區</h3>
+            <p>點擊下方按鈕或輸入文字，觀察 JavaScript 如何即時修改畫面內容與樣式：</p>
+
+            <div class="js-demo-box" id="jsDemoBox">
+              <div class="js-status" id="jsStatus">目前點擊次數：0 次</div>
+              <div class="js-actions">
+                <button type="button" class="btn btn-primary" id="jsCountBtn">點我 +1</button>
+                <button type="button" class="btn btn-outline" id="jsHighlightBtn">切換高亮樣式</button>
+                <button type="button" class="btn btn-outline" id="jsResetBtn">重設</button>
+              </div>
+            </div>
+
+            <input type="text" class="js-input" id="jsNameInput" placeholder="輸入任意文字測試 input 事件..." />
+            <div class="js-echo" id="jsEcho">即時預覽：尚未輸入文字</div>
+          </article>
+
+          <pre class="wt-code">// 1. 選取 DOM 元素
+const box = document.querySelector('#jsDemoBox');
+const status = document.querySelector('#jsStatus');
+const countBtn = document.querySelector('#jsCountBtn');
+const input = document.querySelector('#jsNameInput');
+
+let count = 0;
+
+// 2. 監聽點擊事件並更新文字
+countBtn.addEventListener('click', () => {
+  count += 1;
+  status.textContent = `目前點擊次數：${count} 次`;
+});
+
+// 3. 監聽輸入事件即時同步
+input.addEventListener('input', (e) => {
+  echo.textContent = `即時預覽：${e.target.value}`;
+});</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="wt-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>3. 資料型別（Data Type）</h2>
+          <p>JavaScript 屬於「動態型別」語言，變數不需要事先宣告型別，而是由放進去的值決定。</p>
+        </div>
+
+        <div class="wt-grid">
+          <article class="wt-card">
+            <h3>3-1. 核心觀念</h3>
+            <ul class="wt-list">
+              <li>
+                <strong>基本型別（Primitive Types）</strong>：<code>String</code>、<code>Number</code>、<code>Boolean</code>、<code>null</code>、<code>undefined</code>、<code>Symbol</code>、<code>BigInt</code>。值直接存在記憶體（<strong>Stack</strong>）中。
+              </li>
+              <li>
+                <strong>物件型別（Object Types）</strong>：<code>Object</code>、<code>Array</code>、<code>Function</code>。存放在 <strong>Heap</strong> 中，變數保存的是指向該物件的「<strong>參照位址（Reference）</strong>」。
+              </li>
+              <li>
+                <strong>動態型別（Dynamic Typing）</strong>：不需事先宣告型別，型別由「放進去的值」決定。
+              </li>
+            </ul>
+
+            <h3 style="margin-top: 20px;">3-2. 生活化案例（廚房容器比喻）</h3>
+            <ul class="wt-list">
+              <li><strong>湯匙喝湯，不能裝大西瓜</strong>：不同資料有各自適合的型別容器。</li>
+              <li><strong>字串（String）</strong>：文字，像是一串珍珠項鍊（用雙引號或單引號包起來）。</li>
+              <li><strong>數字（Number）</strong>：計算用的數值（包含整數與浮點數）。</li>
+              <li><strong>布林值（Boolean）</strong>：開關，只有「開（<code>true</code>）」和「關（<code>false</code>）」。</li>
+              <li><strong>物件（Object）與陣列（Array）</strong>：置物櫃，可以把很多不同種類的東西分類收納在一起。</li>
+            </ul>
+          </article>
+
+          <pre class="wt-code">let productName = "蘋果"; // String 型別，用雙引號包覆
+let price = 30;           // Number 型別，直接寫數字
+let isOnSale = true;      // Boolean 型別，只有 true 或 false
+
+console.log(productName, typeof productName); // 輸出 "string"
+console.log(price, typeof price);             // 輸出 "number"
+console.log(isOnSale, typeof isOnSale);       // 輸出 "boolean"
+
+// ⚠️ 隱式轉型的陷阱（由左至右依序運算）
+let result1 = "40" + 30 + 5;
+console.log(result1, typeof result1); // 輸出 "40305" "string"
+
+let result2 = 30 + 5 + "40";
+console.log(result2, typeof result2); // 輸出 "3540" "string"</pre>
+        </div>
+
+        <div class="wt-grid" style="margin-top: 24px;">
+          <article class="wt-card">
+            <h3>3-3. 字串的 <code>+</code> 與轉成數字後的 <code>+</code> 差異</h3>
+            <p>JavaScript 中的 <code>+</code> 號會根據兩側的型別決定行為，兩種情況並沒有對錯，差別在於<strong>「文字串接」</strong>或<strong>「數值相加」</strong>：</p>
+            <ul class="wt-list">
+              <li>
+                <strong>情況一：字串的 <code>+</code>（字串串接）</strong><br />
+                當兩側是字串（如 <code>"199" + "60"</code>）時，<code>+</code> 會把兩段文字接在一起，結果為 <code>"19960"</code>（<code>string</code>）。
+              </li>
+              <li>
+                <strong>情況二：轉成數字後的 <code>+</code>（數值相加）</strong><br />
+                透過 <code>Number()</code> 轉成數字後，<code>+</code> 就會進行數學加法，結果為 <code>259</code>（<code>number</code>）。可選擇「<strong>計算時臨時轉型</strong>」（保留原字串變數）或「<strong>重新賦值轉型</strong>」（原變數一併改為數字）。
+              </li>
+            </ul>
+          </article>
+
+          <pre class="wt-code">let inputPrice = "199"; // 字串型別
+let shippingFee = "60"; // 字串型別
+
+// 1. 字串的 + ：做「文字串接」
+console.log(inputPrice + shippingFee); // 輸出 "19960" (string)
+
+// 2A. 計算時用 Number() 轉型：做「數值相加」（原變數維持 string）
+let total = Number(inputPrice) + Number(shippingFee);
+console.log("商品價格型別:", typeof inputPrice); // "string"
+console.log("運費型別:", typeof shippingFee);    // "string"
+console.log("數值相加結果:", total);             // 259
+console.log("總金額型別:", typeof total);        // "number"
+
+// 2B. 重新賦值轉型：原變數也轉成 number 後再相加
+inputPrice = Number(inputPrice);
+shippingFee = Number(shippingFee);
+console.log("轉型後相加:", inputPrice + shippingFee); // 259 (number)</pre>
+        </div>
+
+        <div class="wt-grid" style="margin-top: 24px;">
+          <article class="wt-card">
+            <h3>3-4. <code>null</code> 與 <code>undefined</code> 的本質差異</h3>
+            <p>兩者都代表「沒有值」，但在語義與數字運算上完全不同：</p>
+            <table class="wt-table">
+              <thead>
+                <tr>
+                  <th>比較項目</th>
+                  <th><code>undefined</code></th>
+                  <th><code>null</code></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>本質語義</strong></td>
+                  <td>變數已宣告，但<strong>尚未賦值</strong></td>
+                  <td>開發者<strong>刻意指定為「空值」</strong></td>
+                </tr>
+                <tr>
+                  <td><strong><code>typeof</code> 結果</strong></td>
+                  <td><code>"undefined"</code></td>
+                  <td><code>"object"</code>（JS 歷史遺留）</td>
+                </tr>
+                <tr>
+                  <td><strong>數字運算（<code>+ 1</code>）</strong></td>
+                  <td>轉為 <code>NaN</code>（Not a Number）</td>
+                  <td><code>null</code> 轉為 <code>0</code>，結果為 <code>1</code></td>
+                </tr>
+                <tr>
+                  <td><strong>字串串接（<code>+ "1"</code>）</strong></td>
+                  <td>轉成字串 <code>"undefined1"</code></td>
+                  <td>轉成字串 <code>"null1"</code></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="wt-tip">
+              💡 <strong>記憶口訣：</strong><code>undefined</code> 是系統告訴你「這裡還沒放東西」；<code>null</code> 是你自己主動把盒子「清空」。
+            </div>
+          </article>
+
+          <pre class="wt-code">let x;
+console.log(x, typeof x); // 輸出 undefined 'undefined'
+
+let y = null;
+console.log(y, typeof y); // 輸出 null 'object'
+
+// 1. 數字運算 (+ 1)
+console.log(x + 1, typeof (x + 1)); // NaN 'number'
+console.log(y + 1, typeof (y + 1)); // 1 'number'
+
+// 2. 字串串接 (+ "1")
+x = x + "1";
+y = y + "1";
+console.log(x, typeof x); // 輸出 "undefined1" 'string'
+console.log(y, typeof y); // 輸出 "null1" 'string'</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="wt-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>4. 解構賦值（Destructuring）與樣板字串（Template Literals）</h2>
+          <p>ES6 最實用的兩大語法糖：快速拆解物件／陣列資料，並用更直覺的方式組裝動態字串。</p>
+        </div>
+
+        <div class="wt-grid">
+          <article class="wt-card">
+            <h3>4-1. 解構賦值（Destructuring）</h3>
+            <ul class="wt-list">
+              <li><strong>物件解構 <code>{ }</code></strong>：依「屬性名稱」直接取出資料，支援預設值（<code>=</code>）與重新命名（<code>:</code>）。</li>
+              <li><strong>陣列解構 <code>[ ]</code></strong>：依「索引順序」依序取出元素。</li>
+              <li><strong>優點</strong>：不用一直重複寫 <code>user.name</code>、<code>user.role</code>，程式碼更精簡。</li>
+            </ul>
+
+            <h3 style="margin-top: 20px;">4-2. 樣板字串（Template Literals）</h3>
+            <ul class="wt-list">
+              <li>使用反引號 <code>`...`</code>（鍵盤左上角 <code>Esc</code> 下方）取代單／雙引號。</li>
+              <li>用 <code>${變數或運算式}</code> 直接嵌入變數，不必再用 <code>+</code> 號辛苦串接。</li>
+              <li>原生支援<strong>多行換行字串</strong>，常用於動態產生 HTML 片段或訊息通知。</li>
+            </ul>
+          </article>
+
+          <pre class="wt-code">// 1. 物件解構賦值（支援預設值與改名）
+const course = {
+  title: 'JavaScript 入門',
+  teacher: 'Chiou',
+  level: '基礎'
+};
+const { title, teacher: author, price = 0 } = course;
+
+// 2. 陣列解構賦值（依順序取出）
+const skills = ['HTML', 'CSS', 'JavaScript'];
+const [first, second, third] = skills;
+
+// 3. 樣板字串：用反引號與 ${} 組合文字與多行內容
+const summary = `課程：${title}（講師：${author}）
+核心技能：${first} / ${second} / ${third}
+價格：${price === 0 ? '免費學習' : price + ' 元'}`;
+
+console.log(summary);</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="wt-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>5. Function 函式</h2>
+          <p>把重複使用的邏輯打包成可呼叫的「功能模組」，透過參數傳入資料並用 <code>return</code> 回傳結果。</p>
+        </div>
+
+        <div class="wt-grid">
+          <article class="wt-card">
+            <h3>5-1. 核心觀念</h3>
+            <ul class="wt-list">
+              <li><strong>重複使用性（Reusability）</strong>：將常用程式碼打包，避免重複撰寫（DRY - Don't Repeat Yourself）。</li>
+              <li><strong>回傳值（Return Value）</strong>：<code>return</code> 會結束函式並送回結果；若無寫 <code>return</code>，預設回傳 <code>undefined</code>。</li>
+              <li><strong>箭頭函式（Arrow Functions）</strong>：ES6 語法糖（如 <code>(c) => c * 1.8 + 32</code>），寫法更簡潔，且不綁定自己的 <code>this</code>。</li>
+            </ul>
+
+            <h3 style="margin-top: 20px;">5-2. 生活化案例（果汁機比喻）</h3>
+            <p>函式就像一台可重複使用的「果汁機」，放進不同水果就能得到不同果汁：</p>
+            <ul class="wt-list">
+              <li><strong>輸入（Input）</strong>：放進去的「水果」（參數）。</li>
+              <li><strong>處理（Process）</strong>：內部刀片旋轉（函式主體程式碼）。</li>
+              <li><strong>輸出（Output）</strong>：倒出來的「果汁」（回傳值）。</li>
+            </ul>
+
+            <div class="js-demo-box" style="margin-top: 18px;">
+              <div class="js-status" id="tempResult">攝氏 40 度等於華氏：104 度</div>
+              <div class="js-actions" style="align-items: center;">
+                <input type="number" class="js-input" id="celsiusInput" value="40" placeholder="輸入攝氏溫度..."
+                  style="margin-top: 0; flex: 1; min-width: 140px;" />
+                <button type="button" class="btn btn-primary" id="convertTempBtn">轉換成華氏</button>
+              </div>
+            </div>
+          </article>
+
+          <pre class="wt-code">function celsiusToFahrenheit(celsius) {
+  return celsius * 1.8 + 32;
+}
+
+let C = 40;
+console.log("攝氏 " + C + " 度等於華氏： " + celsiusToFahrenheit(C) + " 度");
+// 輸出：攝氏 40 度等於華氏： 104 度</pre>
+        </div>
+
+        <div class="wt-grid" style="margin-top: 24px;">
+          <article class="wt-card">
+            <h3>5-3. 傳統函式宣告、呼叫與箭頭函式</h3>
+            <ul class="wt-list">
+              <li>
+                <strong>1. 傳統函式宣告</strong>：用 <code>function makeJuice(fruit1, fruit2)</code> 定義參數與主體，並用 <code>return</code> 回傳組裝好的結果。
+              </li>
+              <li>
+                <strong>2. 呼叫函式</strong>：傳入不同水果參數（如 <code>"蘋果", "鳳梨"</code> 或 <code>"香蕉", "草莓"</code>），即可重複產出不同果汁。
+              </li>
+              <li>
+                <strong>3. 箭頭函式（簡潔版）</strong>：ES6 寫法 <code>const add = (a, b) => a + b;</code>，當函式主體只有一行回傳運算時，可省略 <code>{ }</code> 與 <code>return</code> 關鍵字。
+              </li>
+            </ul>
+
+            <div class="wt-tip">
+              ⚠️ <strong>順序警告（無函式提升）：</strong><br />
+              傳統 <code>function</code> 可以在宣告前先呼叫，但用 <code>const</code> 宣告的箭頭函式<strong>沒有提升（Hoisting）</strong>，受限於暫時死區（TDZ），若先寫 <code>console.log(add(5, 10));</code> 再宣告 <code>const add = ...</code>，會直接報錯：<code>ReferenceError: Cannot access 'add' before initialization</code>！
+            </div>
+          </article>
+
+          <pre class="wt-code">// 1. 傳統函式宣告
+function makeJuice(fruit1, fruit2) {
+  // fruit1、fruit2 是參數，用來接收果實
+  let juice = fruit1 + "混搭" + fruit2 + "汁";
+  return juice; // 將結果回傳給呼叫者，並結束函式
+}
+
+// 2. 呼叫函式
+let myDrink = makeJuice("蘋果", "鳳梨");
+console.log(myDrink); // 輸出「蘋果混搭鳳梨汁」
+console.log(makeJuice("香蕉", "草莓")); // 輸出「香蕉混搭草莓汁」
+
+// 3. 箭頭函式寫法（簡潔版）
+// ⚠️ 若在宣告前先呼叫 add(5, 10)，會報錯 ReferenceError（const 無提升）
+const add = (a, b) => a + b; // 只有一行時，可省略大括號與 return
+
+// 等同於傳統寫法：
+// function add(a, b) {
+//   return a + b;
+// }
+
+console.log(add(5, 10)); // 輸出 15（必須寫在宣告之後）</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 數位領航電腦教室 · JavaScript 核心語法教學</div>
+      <div class="footer-links">
+        <a href="../css/index.html">← 上一篇：CSS</a>
+        <a href="../web-tutorial.html">教學總覽</a>
+        <a href="../index.html">回首頁</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

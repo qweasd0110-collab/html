@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS 核心語法教學｜選擇器 · 盒模型 · Flexbox · 互動動畫</title>
+  <meta name="description" content="從零學習 CSS3 核心語法：選擇器與 CSS 變數、盒模型（Box Model）、Flexbox 彈性排版，以及 Hover 與 Transition 動畫。" />
+
+  <!-- Open Graph (OG) -->
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="CSS 核心語法教學｜數位領航電腦教室" />
+  <meta property="og:description" content="掌握 CSS 選擇器、盒模型、Flexbox 排版與 Hover Transition 動畫。" />
+  <meta property="og:url" content="https://qweasd0110-collab.github.io/html/css/" />
+  <meta property="og:image" content="https://qweasd0110-collab.github.io/html/images/og-cover.png" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) { }
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    /* 冷色系 2：寶藍晴空（Cobalt / Sky Blue） */
+    :root {
+      --bg: #eff6ff;
+      --surface: #ffffff;
+      --surface-alt: #dbeafe;
+      --header-bg: rgba(239, 246, 255, 0.9);
+      --text: #0f1f3d;
+      --text-muted: #475d85;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --badge-text: #1e40af;
+      --accent: #0284c7;
+      --border: #bfdbfe;
+    }
+
+    [data-theme="dark"] {
+      --bg: #081226;
+      --surface: #0f1d38;
+      --surface-alt: #16294d;
+      --header-bg: rgba(8, 18, 38, 0.88);
+      --text: #eff6ff;
+      --text-muted: #9bb8e8;
+      --primary: #60a5fa;
+      --primary-dark: #3b82f6;
+      --primary-soft: rgba(96, 165, 250, 0.16);
+      --badge-text: #93c5fd;
+      --accent: #38bdf8;
+      --border: #1e3766;
+    }
+
+    .btn-primary,
+    .nav-cta:hover,
+    .theme-toggle:hover {
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.26);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.34);
+    }
+
+    .sub-hero {
+      padding: 60px 0 44px;
+      background: radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.15), transparent 45%),
+        linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sub-hero h1 {
+      font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+      line-height: 1.25;
+      margin: 12px 0 14px;
+    }
+
+    .sub-hero h1 span {
+      color: var(--primary);
+    }
+
+    .sub-hero p {
+      color: var(--text-muted);
+      max-width: 680px;
+      font-size: 1.02rem;
+    }
+
+    .wt-section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wt-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .wt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .wt-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wt-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .wt-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .wt-card p,
+    .wt-card li {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .wt-list {
+      padding-left: 20px;
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .wt-code {
+      background: #1e1b18;
+      color: #f8fafc;
+      padding: 16px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      border: 1px solid var(--border);
+    }
+
+    .nav-links a.active-page {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .flex-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .flex-control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .flex-control-group label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .flex-control-group select {
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .flex-stage {
+      min-height: 180px;
+      background: var(--bg);
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      transition: all 0.25s ease;
+    }
+
+    .flex-item {
+      width: 68px;
+      height: 54px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .flex-item:nth-child(2) {
+      height: 76px;
+      background: var(--accent);
+    }
+
+    .flex-item:nth-child(3) {
+      height: 44px;
+    }
+
+    .demo-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .demo-lift {
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .demo-lift:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+    }
+
+    .demo-glow {
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: 1.5px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .demo-glow:hover {
+      background: var(--primary);
+      color: #fff;
+      transform: scale(1.04);
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </span>
+        數位領航電腦教室
+      </a>
+
+        <nav class="nav-right" aria-label="主導覽列">
+          <ul class="nav-links" id="navLinks">
+            <li><a href="../index.html">回首頁</a></li>
+            <li><a href="../web-tutorial.html">教學總覽</a></li>
+            <li><a href="../html/index.html">HTML</a></li>
+            <li><a href="index.html" class="active-page">CSS</a></li>
+            <li><a href="../js/index.html">JavaScript</a></li>
+            <li><a href="../js/index.html" class="nav-cta">下一篇：JS →</a></li>
+          </ul>
+
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色模式" aria-pressed="false"
+            title="切換明亮 / 黑暗模式">
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+
+          <button class="menu-toggle" id="menuToggle" aria-label="切換選單">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="sub-hero">
+      <div class="container">
+        <span class="hero-badge">三大核心語法 · 02</span>
+        <h1><span>CSS</span>：網頁的視覺裝潢與排版</h1>
+        <p>CSS（Cascading Style Sheets）負責控制顏色、字體、盒模型間距、響應式排版（Flexbox / Grid）與滑鼠互動動畫。</p>
+      </div>
+    </section>
+
+    <section class="wt-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>1. 常用選擇器與 CSS 變數</h2>
+          <p>先精準選中目標元素，再透過 <code>:root</code> 變數統一管理網站主題色彩。</p>
+        </div>
+
+        <div class="wt-grid">
+          <article class="wt-card">
+            <h3>四大基礎選擇器</h3>
+            <ul class="wt-list">
+              <li><code>p { ... }</code>：標籤選擇器，套用所有 <code>&lt;p&gt;</code>。</li>
+              <li><code>.card { ... }</code>：Class 選擇器，可重複套用於多個元素（最常用）。</li>
+              <li><code>#header { ... }</code>：ID 選擇器，對應頁面唯一識別名稱。</li>
+              <li><code>.btn:hover { ... }</code>：偽類選擇器，設定滑鼠滑入時的狀態。</li>
+            </ul>
+          </article>
+
+          <pre class="wt-code">:root {
+  --primary: #ea580c;
+  --surface: #fffdf9;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid #eadcd0;
+  border-radius: 14px;
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="wt-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>2. CSS 盒模型（Box Model）</h2>
+          <p>每個元素都由內而外包含 Content、Padding、Border 與 Margin。</p>
+        </div>
+
+        <div class="wt-grid">
+          <article class="wt-card">
+            <h3>content-box vs border-box</h3>
+            <ul class="wt-list">
+              <li><strong>content-box（預設）</strong>：<code>width</code> 只計算內容區，<code>padding</code> 與 <code>border</code>
+                會往外撐開。</li>
+              <li><strong>border-box（推薦）</strong>：<code>width</code> 包含內容、內距與邊框，總寬度固定不破版。</li>
+            </ul>
+            <div style="margin-top: 18px;">
+              <a href="box.html" class="btn btn-primary">前往盒模型 4 種格式互動圖解 →</a>
+            </div>
+          </article>
+
+          <pre class="wt-code">.box {
+  box-sizing: border-box;
+  width: 200px;
+  height: 100px;
+  padding: 20px;
+  border: 5px solid #f0a500;
+  margin: 30px;
+  background-color: #e2f7e6;
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="wt-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>3. Flexbox 彈性排版互動練習</h2>
+          <p>切換下方對齊選項，即時觀察子元素的水平與垂直排列變化。</p>
+        </div>
+
+        <div class="wt-card">
+          <div class="flex-controls">
+            <div class="flex-control-group">
+              <label for="jcSelect">justify-content（主軸水平對齊）</label>
+              <select id="jcSelect">
+                <option value="flex-start">flex-start（靠左）</option>
+                <option value="center" selected>center（置中）</option>
+                <option value="flex-end">flex-end（靠右）</option>
+                <option value="space-between">space-between（兩端對齊）</option>
+                <option value="space-around">space-around（均分環繞）</option>
+              </select>
+            </div>
+
+            <div class="flex-control-group">
+              <label for="aiSelect">align-items（交叉軸垂直對齊）</label>
+              <select id="aiSelect">
+                <option value="flex-start">flex-start（靠上）</option>
+                <option value="center" selected>center（垂直置中）</option>
+                <option value="flex-end">flex-end（靠下）</option>
+                <option value="stretch">stretch（延展撐滿）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex-stage" id="flexStage" style="justify-content: center; align-items: center;">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+          </div>
+
+          <pre class="wt-code" id="flexCode" style="margin-top: 16px;">.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="wt-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>4. Hover 與 Transition 互動動畫</h2>
+          <p>用 <code>transition</code> 讓狀態切換不再生硬，打造細緻的微互動體驗。</p>
+        </div>
+
+        <div class="wt-grid">
+          <article class="wt-card">
+            <h3>滑鼠滑入體驗</h3>
+            <p>將游標移到按鈕上測試過渡動畫：</p>
+            <div class="demo-btn-row">
+              <button type="button" class="demo-lift">上浮陰影按鈕</button>
+              <button type="button" class="demo-glow">填色放大按鈕</button>
+            </div>
+          </article>
+
+          <pre class="wt-code">.btn {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s ease,
+              background-color 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(234, 88, 12, 0.3);
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 數位領航電腦教室 · CSS 核心語法教學</div>
+      <div class="footer-links">
+        <a href="../html/index.html">← 上一篇：HTML</a>
+        <a href="../web-tutorial.html">教學總覽</a>
+        <a href="../js/index.html">下一篇：JavaScript →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var themeToggle = document.getElementById('themeToggle');
+      var root = document.documentElement;
+      if (themeToggle) {
+        themeToggle.setAttribute('aria-pressed', String(root.getAttribute('data-theme') === 'dark'));
+        themeToggle.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('theme', next); } catch (e) { }
+          themeToggle.setAttribute('aria-pressed', String(next === 'dark'));
+        });
+      }
+
+      var menuToggle = document.getElementById('menuToggle');
+      var navLinks = document.getElementById('navLinks');
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', function () {
+          navLinks.classList.toggle('open');
+        });
+      }
+
+      var jcSelect = document.getElementById('jcSelect');
+      var aiSelect = document.getElementById('aiSelect');
+      var flexStage = document.getElementById('flexStage');
+      var flexCode = document.getElementById('flexCode');
+
+      function updateFlex() {
+        var jc = jcSelect.value;
+        var ai = aiSelect.value;
+        flexStage.style.justifyContent = jc;
+        flexStage.style.alignItems = ai;
+        flexCode.textContent =
+          '.container {\n' +
+          '  display: flex;\n' +
+          '  justify-content: ' + jc + ';\n' +
+          '  align-items: ' + ai + ';\n' +
+          '  gap: 12px;\n' +
+          '}';
+      }
+
+      if (jcSelect && aiSelect) {
+        jcSelect.addEventListener('change', updateFlex);
+        aiSelect.addEventListener('change', updateFlex);
+      }
+    })();
+  </script>
+</body>
+
+</html>

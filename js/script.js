@@ -1,197 +1,272 @@
-// Light / Dark Mode Toggle
-const themeToggle = document.getElementById('themeToggle');
-const rootEl = document.documentElement;
+// ==========================================
+// JavaScript 教學專頁腳本 (js/script.js)
+// 開啟 Chrome 按 F12 → Console 即可查看所有輸出結果
+// 編號與標題已與 js/index.html 各小節完全同步
+// ==========================================
 
-function syncThemeButton(theme) {
-  const isDark = theme === 'dark';
-  themeToggle.setAttribute('aria-pressed', String(isDark));
-  themeToggle.setAttribute('aria-label', isDark ? '切換明亮模式' : '切換黑暗模式');
-}
+// 1. let 與 const 的差別與使用情境（var · let · const 實戰程式碼說明）
+console.group('📘 1. var · let · const 實戰程式碼說明');
+{
+  function sayHello() {
+    var message = 'Hello';
+    console.log('var 第一次:', message);
 
-function setTheme(theme, persist = true) {
-  rootEl.setAttribute('data-theme', theme);
-  syncThemeButton(theme);
-  if (persist) {
-    try {
-      localStorage.setItem('theme', theme);
-    } catch (e) {}
+    var message = 'Hi'; // 重複宣告會覆蓋前面的值
+    console.log('var 重複宣告覆蓋後:', message);
   }
+  sayHello();
+
+  let score = 0;
+  score += 10;
+  score += 5;
+  score = 10;
+  console.log('let 分數:', score);
+
+  const user = 'Alice';
+  console.log('const 使用者:', user);
 }
+console.groupEnd();
 
-syncThemeButton(rootEl.getAttribute('data-theme') || 'light');
+// 2. DOM 操作與事件監聽（即時互動實驗區）
+console.info('🧩 2. 即時互動實驗區：點擊頁面按鈕或輸入文字即可在 Console 查看事件紀錄');
 
-themeToggle.addEventListener('click', () => {
-  const current = rootEl.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-  setTheme(current === 'dark' ? 'light' : 'dark');
-});
-
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-  try {
-    if (!localStorage.getItem('theme')) {
-      setTheme(e.matches ? 'dark' : 'light', false);
-    }
-  } catch (err) {
-    setTheme(e.matches ? 'dark' : 'light', false);
+(function () {
+  const themeToggle = document.getElementById('themeToggle');
+  const root = document.documentElement;
+  if (themeToggle) {
+    themeToggle.setAttribute('aria-pressed', String(root.getAttribute('data-theme') === 'dark'));
+    themeToggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) { }
+      themeToggle.setAttribute('aria-pressed', String(next === 'dark'));
+      console.log('🎨 [2. 即時互動實驗區] 主題切換為:', next);
+    });
   }
-});
 
-// Mobile Menu Toggle
-const menuToggle = document.getElementById('menuToggle');
-const navLinks = document.getElementById('navLinks');
-menuToggle.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
-});
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+  }
 
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => navLinks.classList.remove('open'));
-});
+  const jsDemoBox = document.getElementById('jsDemoBox');
+  const jsStatus = document.getElementById('jsStatus');
+  const jsCountBtn = document.getElementById('jsCountBtn');
+  const jsHighlightBtn = document.getElementById('jsHighlightBtn');
+  const jsResetBtn = document.getElementById('jsResetBtn');
+  const jsNameInput = document.getElementById('jsNameInput');
+  const jsEcho = document.getElementById('jsEcho');
+  let clickCount = 0;
 
-// Course Filtering
-const filterBtns = document.querySelectorAll('.filter-btn');
-const courseCards = document.querySelectorAll('.course-card');
+  if (jsCountBtn && jsHighlightBtn && jsResetBtn && jsNameInput) {
+    jsCountBtn.addEventListener('click', () => {
+      clickCount += 1;
+      jsStatus.textContent = `目前點擊次數：${clickCount} 次`;
+      console.log('🖱️ [2. 即時互動實驗區] 點擊 +1，目前次數:', clickCount);
+    });
 
-function applyFilter(category) {
-  filterBtns.forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.category === category);
-  });
-  courseCards.forEach(card => {
-    const categories = (card.dataset.category || '').split(/\s+/);
-    const match = category === 'all' || categories.includes(category);
-    card.style.display = match ? 'flex' : 'none';
-  });
+    jsHighlightBtn.addEventListener('click', () => {
+      const isHighlighted = jsDemoBox.classList.toggle('highlighted');
+      console.log('✨ [2. 即時互動實驗區] 切換高亮狀態:', isHighlighted);
+    });
+
+    jsResetBtn.addEventListener('click', () => {
+      clickCount = 0;
+      jsStatus.textContent = '目前點擊次數：0 次';
+      jsDemoBox.classList.remove('highlighted');
+      jsNameInput.value = '';
+      jsEcho.textContent = '即時預覽：尚未輸入文字';
+      console.log('🔄 [2. 即時互動實驗區] 已重設');
+    });
+
+    jsNameInput.addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      jsEcho.textContent = val ? `即時預覽：${val}` : '即時預覽：尚未輸入文字';
+      console.log('⌨️ [2. 即時互動實驗區] 輸入內容:', val || '(空白)');
+    });
+  }
+})();
+
+// 3. 資料型別（Data Type）
+console.group('📙 3. 資料型別（Data Type）');
+
+// 3-1. 核心觀念
+console.group('3-1. 核心觀念');
+{
+  // 基本型別 (Primitive Types) 存在 Stack，複製時為「值」的複製
+  let a = 10;
+  let b = a;
+  b = 20;
+  console.log('基本型別 (Stack) -> a:', a, 'b:', b);
+
+  // 物件型別 (Object Types) 存在 Heap，變數保存「參照位址」
+  let obj1 = { name: '蘋果' };
+  let obj2 = obj1;
+  obj2.name = '香蕉';
+  console.log('物件型別 (Heap 參照) -> obj1.name:', obj1.name, 'obj2.name:', obj2.name);
+
+  // 動態型別 (Dynamic Typing)
+  let dynamicVal = '文字';
+  console.log('動態型別 1:', dynamicVal, typeof dynamicVal);
+  dynamicVal = 100;
+  console.log('動態型別 2:', dynamicVal, typeof dynamicVal);
 }
+console.groupEnd();
 
-filterBtns.forEach(btn => {
-  btn.addEventListener('click', () => applyFilter(btn.dataset.category));
-});
+// 3-2. 生活化案例（廚房容器比喻）
+console.group('3-2. 生活化案例（廚房容器比喻）');
+{
+  let productName = '蘋果';                 // String：珍珠項鍊
+  let price = 30;                           // Number：計算數值
+  let isOnSale = true;                      // Boolean：開關 (true / false)
+  let drawer = { item: '湯匙', count: 2 };  // Object：置物櫃
+  let fruits = ['蘋果', '香蕉', '西瓜'];    // Array：分類收納盒
 
-// Category Card Click -> Scroll & Filter
-document.querySelectorAll('.cat-card').forEach(card => {
-  card.addEventListener('click', () => {
-    const target = card.dataset.filter;
-    applyFilter(target);
-    document.getElementById('tutorials').scrollIntoView({ behavior: 'smooth' });
-  });
-});
+  console.log('String:', productName, typeof productName);
+  console.log('Number:', price, typeof price);
+  console.log('Boolean:', isOnSale, typeof isOnSale);
+  console.log('Object:', drawer, typeof drawer);
+  console.log('Array:', fruits, '是否為陣列:', Array.isArray(fruits));
+}
+console.groupEnd();
 
-// Course Outline Modal Data
-const courseDetails = {
-  notion1: {
-    title: 'Notion 資料庫與知識管理實戰',
-    meta: 'Notion · 約 40 分鐘',
-    units: [
-      '單元 1：認識 Block 區塊概念與高效快捷鍵排版',
-      '單元 2：建立 Database 資料庫、多維度檢視（看板 / 行事曆 / 表格）',
-      '單元 3：使用 Relation 關聯與 Rollup 自動彙整進度',
-      '單元 4：整合打造個人儀表板與可重複使用的範本按鈕'
-    ]
-  },
-  n8n1: {
-    title: 'N8N 視覺化自動化工作流入門',
-    meta: 'N8N · 約 50 分鐘',
-    units: [
-      '單元 1：認識 N8N 畫布介面、Trigger 觸發器與資料結構 (JSON)',
-      '單元 2：使用 Schedule 定時排程與 Webhook 接收外部事件',
-      '單元 3：IF 條件判斷、Switch 分流與資料格式轉換技巧',
-      '單元 4：透過 HTTP Request 節點串接公開 API 實作'
-    ]
-  },
-  canva1: {
-    title: 'Canva 視覺排版與簡報設計技巧',
-    meta: 'Canva · 約 35 分鐘',
-    units: [
-      '單元 1：版面四大原則（對齊、對比、留白、重複）快速上手',
-      '單元 2：選擇適合主題的字體搭配與品牌色票組合',
-      '單元 3：善用元素圖庫、智慧去背與圖層管理技巧',
-      '單元 4：製作模組化簡報與社群貼文範本並匯出應用'
-    ]
-  },
-  gas1: {
-    title: 'Google Apps Script 試算表自動化',
-    meta: 'Google Apps Script · 約 45 分鐘',
-    units: [
-      '單元 1：開啟 Apps Script 編輯器與撰寫第一個自動化函式',
-      '單元 2：使用 SpreadsheetApp 讀取與批次寫入試算表資料',
-      '單元 3：透過 MailApp / GmailApp 自動寄送客製化通知信',
-      '單元 4：在試算表建立自訂選單按鈕與定時觸發器 (Triggers)'
-    ]
-  },
-  n8n2: {
-    title: 'N8N × Notion × AI 自動摘要機器人',
-    meta: 'N8N · 約 60 分鐘',
-    units: [
-      '單元 1：設定訊息或表單觸發來源與欄位資料清理',
-      '單元 2：串接 AI 節點自動萃取重點、分類標籤與待辦事項',
-      '單元 3：設定 Notion API 權限並對應資料庫屬性欄位',
-      '單元 4：實戰測試：自動將摘要寫入 Notion 並發送完成通知'
-    ]
-  },
-  gas2: {
-    title: 'Google 表單自動套版產生 PDF 報表',
-    meta: 'Google Apps Script · 約 50 分鐘',
-    units: [
-      '單元 1：設計 Google 文件報表範本與 {{佔位符}} 標記',
-      '單元 2：監聽 Google 表單送出事件 (onFormSubmit) 取得回覆內容',
-      '單元 3：自動複製範本、替換文字內容並轉換匯出為 PDF',
-      '單元 4：將產出的 PDF 歸檔至雲端硬碟並作為附件自動寄出'
-    ]
-  },
-  linebot1: {
-    title: 'LINE BOT 自動化機器人實戰（N8N / GAS）',
-    meta: 'N8N / Google Apps Script · 約 75 分鐘',
-    units: [
-      '單元 1：申請 LINE Developers 帳號、建立 Messaging API 與取得 Channel Token',
-      '單元 2：設定 Webhook 串接 N8N 工作流或 Google Apps Script Web App',
-      '單元 3：實作關鍵字自動回覆、Flex Message 卡片與圖文選單互動',
-      '單元 4：整合 Google Sheets 紀錄訊息與主動推播通知進階應用'
-    ]
-  }
+// 3-3. 字串的 + 與轉成數字後的 + 差異
+console.group('3-3. 字串的 + 與轉成數字後的 + 差異');
+{
+  let inputPrice = '199';
+  let shippingFee = '60';
+
+  // 1. 字串的 + ：文字串接
+  console.log('字串的 +（串接）:', inputPrice + shippingFee, typeof (inputPrice + shippingFee));
+
+  // 2A. 轉成數字後的 +（計算時臨時轉型，原變數仍為 string）
+  let total = Number(inputPrice) + Number(shippingFee);
+  console.log('轉成數字的 +（臨時轉型）:', total, typeof total);
+  console.log('原變數型別仍為:', typeof inputPrice, typeof shippingFee);
+
+  // 2B. 轉成數字後的 +（重新賦值轉型，原變數變成 number）
+  inputPrice = Number(inputPrice);
+  shippingFee = Number(shippingFee);
+  console.log('轉成數字的 +（重新賦值後）:', inputPrice + shippingFee, typeof inputPrice);
+}
+console.groupEnd();
+
+// 3-4. null 與 undefined 的本質差異
+console.group('3-4. null 與 undefined 的本質差異');
+{
+  let x;
+  console.log('x (未賦值):', x, typeof x); // 輸出 undefined 'undefined'
+
+  let y = null;
+  console.log('y (刻意設為空值):', y, typeof y); // 輸出 null 'object'
+
+  // 1. 數字運算 (+ 1)
+  console.log('x + 1:', x + 1, typeof (x + 1)); // 輸出 NaN 'number'
+  console.log('y + 1:', y + 1, typeof (y + 1)); // 輸出 1 'number'
+
+  // 2. 字串串接 (+ "1")
+  x = x + '1';
+  y = y + '1';
+  console.log('x + "1":', x, typeof x); // 輸出 "undefined1" 'string'
+  console.log('y + "1":', y, typeof y); // 輸出 "null1" 'string'
+}
+console.groupEnd();
+
+console.groupEnd();
+
+// 4. 解構賦值（Destructuring）與樣板字串（Template Literals）
+console.group('📗 4. 解構賦值與樣板字串');
+
+// 4-1. 解構賦值（Destructuring）
+console.group('4-1. 解構賦值（Destructuring）');
+const course = {
+  title: 'JavaScript 入門',
+  teacher: 'Chiou',
+  level: '基礎'
 };
+const { title, teacher: author, price = 0 } = course;
+console.log('物件解構:', { title, author, price });
 
-const modal = document.getElementById('courseModal');
-const modalTitle = document.getElementById('modalTitle');
-const modalMeta = document.getElementById('modalMeta');
-const modalList = document.getElementById('modalList');
+const skills = ['HTML', 'CSS', 'JavaScript'];
+const [first, second, third] = skills;
+console.log('陣列解構:', first, second, third);
+console.groupEnd();
 
-document.querySelectorAll('.course-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const info = courseDetails[btn.dataset.course];
-    if (!info) return;
-    modalTitle.textContent = info.title;
-    modalMeta.textContent = info.meta;
-    modalList.innerHTML = info.units.map(u => `<li>${u}</li>`).join('');
-    modal.classList.add('show');
-  });
-});
+// 4-2. 樣板字串（Template Literals）
+console.group('4-2. 樣板字串（Template Literals）');
+const summary = `課程：${title}（講師：${author}）
+核心技能：${first} / ${second} / ${third}
+價格：${price === 0 ? '免費學習' : price + ' 元'}`;
+console.log(summary);
+console.groupEnd();
 
-function closeModal() {
-  modal.classList.remove('show');
+console.groupEnd();
+
+// 5. Function 函式
+console.group('⚙️ 5. Function 函式');
+
+function celsiusToFahrenheit(celsius) {
+  return celsius * 1.8 + 32;
 }
 
-document.getElementById('modalClose').addEventListener('click', closeModal);
-document.getElementById('modalConfirm').addEventListener('click', closeModal);
-modal.addEventListener('click', (e) => {
-  if (e.target === modal) closeModal();
-});
+let C = 40;
+console.log('攝氏 ' + C + ' 度等於華氏： ' + celsiusToFahrenheit(C) + ' 度'); // 輸出 攝氏 40 度等於華氏： 104 度
 
-// FAQ Accordion
-document.querySelectorAll('.faq-question').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const item = btn.parentElement;
-    item.classList.toggle('open');
-  });
-});
+// 5-3. 傳統函式宣告、呼叫與箭頭函式
+console.group('5-3. 傳統函式與箭頭函式（果汁機實作）');
 
-// Newsletter Submit
-const newsletterForm = document.getElementById('newsletterForm');
-const emailInput = document.getElementById('emailInput');
-const formMsg = document.getElementById('formMsg');
+function makeJuice(fruit1, fruit2) {
+  let juice = fruit1 + '混搭' + fruit2 + '汁';
+  return juice;
+}
 
-newsletterForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const email = emailInput.value.trim();
-  if (!email) return;
-  formMsg.style.color = '#fcd34d';
-  formMsg.textContent = `感謝訂閱！最新教學通知將寄送至 ${email}`;
-  emailInput.value = '';
-});
+let myDrink = makeJuice('蘋果', '鳳梨');
+console.log(myDrink);                    // 輸出「蘋果混搭鳳梨汁」
+console.log(makeJuice('香蕉', '草莓')); // 輸出「香蕉混搭草莓汁」
+
+// ⚠️ 順序警告：先呼叫後宣告箭頭函式
+// 錯誤原因：
+// 1. 箭頭函式是透過 const 宣告的變數，不像傳統 function 具有「函式提升 (Hoisting)」。
+// 2. const / let 在宣告之前處於「暫時死區 (TDZ, Temporal Dead Zone)」，
+//    因此在執行到 const add = ... 之前呼叫 add(5, 10)，會直接拋出：
+//    ReferenceError: Cannot access 'add' before initialization
+{
+  try {
+    console.log(add(5, 10)); // ❌ 在 const 初始化前呼叫，會觸發 ReferenceError
+  } catch (err) {
+    console.error('❌ 錯誤示範（先呼叫後宣告箭頭函式）:', err.name, '-', err.message);
+  }
+  const add = (a, b) => a + b;
+  console.log('✅ 宣告後再呼叫 add(5, 10):', add(5, 10)); // 輸出 15
+}
+
+console.groupEnd();
+
+console.groupEnd();
+
+// 5-1. 頁面攝氏轉華氏互動綁定
+(function () {
+  const celsiusInput = document.getElementById('celsiusInput');
+  const convertTempBtn = document.getElementById('convertTempBtn');
+  const tempResult = document.getElementById('tempResult');
+
+  if (celsiusInput && convertTempBtn && tempResult) {
+    function handleConvert() {
+      const val = Number(celsiusInput.value);
+      if (Number.isNaN(val)) {
+        tempResult.textContent = '請輸入有效的數字';
+        return;
+      }
+      const f = celsiusToFahrenheit(val);
+      const msg = `攝氏 ${val} 度等於華氏：${f} 度`;
+      tempResult.textContent = msg;
+      console.log('🌡️ [5. Function]', msg);
+    }
+
+    convertTempBtn.addEventListener('click', handleConvert);
+    celsiusInput.addEventListener('input', handleConvert);
+  }
+})();

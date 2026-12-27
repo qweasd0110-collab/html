@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>網頁設計實戰教學｜HTML · CSS · JavaScript 三大核心語法</title>
+  <meta name="description" content="一次搞懂現代網頁設計三大核心語法：HTML 結構骨架、CSS 外觀排版與動畫、JavaScript 互動邏輯與 DOM 操作。" />
+
+  <!-- Open Graph (OG) -->
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="網頁設計實戰教學｜HTML · CSS · JavaScript 三大核心語法" />
+  <meta property="og:description" content="從 HTML 語義化結構、CSS 盒模型與 Flexbox 排版，到 JavaScript DOM 互動操作，帶你一步步掌握網頁開發基礎。" />
+  <meta property="og:url" content="https://qweasd0110-collab.github.io/html/web-tutorial.html" />
+  <meta property="og:image" content="https://qweasd0110-collab.github.io/html/images/og-cover.png" />
+  <meta property="og:site_name" content="數位領航電腦教室" />
+  <meta property="og:locale" content="zh_TW" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) { }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* 冷色總覽主題：冷冽石板藍（Cool Slate / Sky Cyan） */
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #e0f2fe;
+      --header-bg: rgba(241, 245, 249, 0.9);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-soft: #e0f2fe;
+      --badge-text: #075985;
+      --accent: #6366f1;
+      --border: #cbd5e1;
+    }
+
+    [data-theme="dark"] {
+      --bg: #09131f;
+      --surface: #111e2e;
+      --surface-alt: #182b42;
+      --header-bg: rgba(9, 19, 31, 0.88);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0ea5e9;
+      --primary-soft: rgba(56, 189, 248, 0.16);
+      --badge-text: #7dd3fc;
+      --accent: #818cf8;
+      --border: #1e334d;
+    }
+
+    .btn-primary,
+    .nav-cta:hover,
+    .theme-toggle:hover {
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.26);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 10px 22px rgba(2, 132, 199, 0.34);
+    }
+
+    .wt-hero {
+      padding: 64px 0 48px;
+      background: radial-gradient(circle at 85% 15%, rgba(2, 132, 199, 0.15), transparent 45%),
+        linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wt-hero h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+      line-height: 1.25;
+      margin: 14px 0 16px;
+    }
+
+    .wt-hero h1 span {
+      color: var(--primary);
+    }
+
+    .wt-hero p {
+      color: var(--text-muted);
+      max-width: 700px;
+      font-size: 1.04rem;
+      margin-bottom: 24px;
+    }
+
+    .wt-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+      max-width: 760px;
+    }
+
+    @media (max-width: 680px) {
+      .wt-pillars {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wt-pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .wt-pillar strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.98rem;
+      margin-bottom: 2px;
+    }
+
+    .wt-pillar span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .wt-toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .wt-toc a {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .wt-toc a:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .wt-section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wt-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .wt-badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--badge-text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .wt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .wt-stack {
+      display: grid;
+      gap: 24px;
+    }
+
+    @media (max-width: 820px) {
+      .wt-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wt-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .wt-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .wt-card p,
+    .wt-card li {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .wt-list {
+      padding-left: 20px;
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .wt-code {
+      background: #1e1b18;
+      color: #f8fafc;
+      padding: 16px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      border: 1px solid var(--border);
+    }
+
+    /* 互動 Flexbox 練習區 */
+    .flex-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .flex-control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .flex-control-group label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .flex-control-group select {
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .flex-stage {
+      min-height: 180px;
+      background: var(--bg);
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      transition: all 0.25s ease;
+    }
+
+    .flex-item {
+      width: 68px;
+      height: 54px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+      transition: transform 0.22s ease;
+    }
+
+    .flex-item:nth-child(2) {
+      height: 76px;
+      background: var(--accent);
+    }
+
+    .flex-item:nth-child(3) {
+      height: 44px;
+    }
+
+    /* Hover & Transition 展示區 */
+    .demo-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .demo-lift {
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .demo-lift:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(2, 132, 199, 0.3);
+    }
+
+    .demo-glow {
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: 1.5px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .demo-glow:hover {
+      background: var(--primary);
+      color: #fff;
+      transform: scale(1.04);
+    }
+
+    /* JavaScript DOM 互動實驗區 */
+    .js-demo-box {
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .js-demo-box.highlighted {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .js-status {
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .js-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </span>
+        數位領航電腦教室
+      </a>
+
+        <nav class="nav-right" aria-label="主導覽列">
+          <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">回首頁</a></li>
+            <li><a href="html/index.html">HTML</a></li>
+            <li><a href="css/index.html">CSS</a></li>
+            <li><a href="js/index.html">JavaScript</a></li>
+            <li><a href="css/box.html" class="nav-cta">盒模型實驗室</a></li>
+          </ul>
+
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色模式" aria-pressed="false"
+            title="切換明亮 / 黑暗模式">
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+
+          <button class="menu-toggle" id="menuToggle" aria-label="切換選單">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="wt-hero">
+      <div class="container">
+        <span class="hero-badge">網頁前端三大核心語法</span>
+        <h1>一次搞懂<span>現代網頁設計</span>三大語法</h1>
+        <p>
+          打造一個現代網頁就像蓋房子：<strong>HTML</strong> 負責鋼筋骨架與語義結構，<strong>CSS</strong> 負責色彩排版與動態美感，<strong>JavaScript</strong>
+          則賦予頁面與使用者互動的能力。
+        </p>
+
+        <div class="wt-pillars">
+          <a href="html/index.html" class="wt-pillar" style="display:block;">
+            <strong>01. HTML →</strong>
+            <span>結構骨架 · 語義標籤 · SEO / OG</span>
+          </a>
+          <a href="css/index.html" class="wt-pillar" style="display:block;">
+            <strong>02. CSS →</strong>
+            <span>盒模型 · Flexbox · Hover 動畫</span>
+          </a>
+          <a href="js/index.html" class="wt-pillar" style="display:block;">
+            <strong>03. JavaScript →</strong>
+            <span>DOM 選取 · 事件監聽 · 動態互動</span>
+          </a>
+        </div>
+
+        <nav class="wt-toc" aria-label="章節快速導覽">
+          <a href="html/index.html">前往 HTML 專頁</a>
+          <a href="css/index.html">前往 CSS 專頁</a>
+          <a href="js/index.html">前往 JavaScript 專頁</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 01. HTML -->
+    <section id="html-basics" class="wt-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="wt-badge">語法 01 · 結構骨架</span>
+          <h2>HTML：語義化標籤與社群 Meta 設定</h2>
+          <p>用有意義的標籤描述網頁內容，讓搜尋引擎（SEO）、螢幕閱讀器與社群預覽都能正確判讀。</p>
+        </div>
+
+        <div class="wt-stack">
+          <div class="wt-grid">
+            <article class="wt-card">
+              <h3>1-1. HTML5 語義化標籤</h3>
+              <ul class="wt-list">
+                <li><code>&lt;header&gt;</code>：頁首區塊（Logo、網站標題、主導覽列）。</li>
+                <li><code>&lt;nav&gt;</code>：主要導覽連結群組。</li>
+                <li><code>&lt;main&gt;</code>：頁面唯一的核心主要內容區。</li>
+                <li><code>&lt;section&gt;</code>：依主題切分的功能或內容區塊。</li>
+                <li><code>&lt;article&gt;</code>：可獨立閱讀與轉載的內容（如文章、課程卡）。</li>
+                <li><code>&lt;aside&gt;</code>：側邊欄或補充資訊。</li>
+                <li><code>&lt;footer&gt;</code>：頁尾版權、聯絡資訊與次要連結。</li>
+              </ul>
+            </article>
+
+            <pre class="wt-code">&lt;header&gt;
+  &lt;h1&gt;網站名稱&lt;/h1&gt;
+  &lt;nav aria-label="主導覽列"&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#home"&gt;首頁&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#posts"&gt;文章&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;h2&gt;文章標題&lt;/h2&gt;
+    &lt;p&gt;正文內容...&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/main&gt;</pre>
+          </div>
+
+          <div class="wt-grid">
+            <article class="wt-card">
+              <h3>1-2. SEO 與 Open Graph（OG）標籤</h3>
+              <p>在 <code>&lt;head&gt;</code> 設定標題、描述與 OG 標籤，讓網頁分享到 LINE、Facebook 時自動呈現精美封面圖與摘要。</p>
+              <ul class="wt-list">
+                <li><code>&lt;title&gt;</code> 與 <code>description</code>：影響 Google 搜尋結果顯示。</li>
+                <li><code>og:image</code>：建議使用 <strong>1200×630</strong> 圖片與完整 <code>https://</code> 網址。</li>
+              </ul>
+            </article>
+
+            <pre class="wt-code">&lt;title&gt;數位領航電腦教室｜實戰教學平台&lt;/title&gt;
+&lt;meta name="description" content="網頁簡介（80～150 字）" /&gt;
+
+&lt;!-- Open Graph 社群分享標籤 --&gt;
+&lt;meta property="og:type" content="website" /&gt;
+&lt;meta property="og:title" content="數位領航電腦教室" /&gt;
+&lt;meta property="og:url" content="https://qweasd0110-collab.github.io/html/" /&gt;
+&lt;meta property="og:image" content="https://qweasd0110-collab.github.io/html/images/og-cover.png" /&gt;</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. CSS -->
+    <section id="css-basics" class="wt-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="wt-badge">語法 02 · 外觀與排版</span>
+          <h2>CSS：盒模型、Flexbox 與互動動畫</h2>
+          <p>掌控元素的大小、間距、對齊排列，以及滑鼠滑入時的平滑視覺回饋。</p>
+        </div>
+
+        <div class="wt-stack">
+          <!-- 2-1 Box Model -->
+          <div class="wt-grid">
+            <article class="wt-card">
+              <h3>2-1. CSS 盒模型（Box Model）</h3>
+              <ul class="wt-list">
+                <li><strong>結構順序</strong>：由內而外依序為 Content → Padding → Border → Margin。</li>
+                <li><strong>content-box（預設）</strong>：<code>width</code> 僅算內容區，<code>padding</code> 與
+                  <code>border</code> 會額外往外撐開。
+                </li>
+                <li><strong>border-box（實務推薦）</strong>：<code>width</code> 已包含內容、內距與邊框，寬度固定不破版。</li>
+              </ul>
+              <div style="margin-top: 18px;">
+                <a href="css/box.html" class="btn btn-primary">開啟 4 種格式盒模型互動圖解 →</a>
+              </div>
+            </article>
+
+            <pre class="wt-code">.box {
+  box-sizing: border-box; /* 固定總寬高 */
+  width: 200px;
+  height: 100px;
+  padding: 20px;          /* 內距 */
+  border: 5px solid #f0a500;
+  margin: 30px;           /* 外距 */
+  background-color: #e2f7e6;
+}</pre>
+          </div>
+
+          <!-- 2-2 Flexbox -->
+          <div class="wt-card">
+            <h3>2-2. Flexbox 彈性排版（即時調整）</h3>
+            <p style="margin-bottom: 14px;">在父容器加上 <code>display: flex;</code>，即可輕鬆控制子元素的水平與垂直對齊：</p>
+            <div class="flex-controls">
+              <div class="flex-control-group">
+                <label for="jcSelect">justify-content（主軸水平對齊）</label>
+                <select id="jcSelect">
+                  <option value="flex-start">flex-start（靠左）</option>
+                  <option value="center" selected>center（置中）</option>
+                  <option value="flex-end">flex-end（靠右）</option>
+                  <option value="space-between">space-between（兩端對齊）</option>
+                  <option value="space-around">space-around（均分環繞）</option>
+                </select>
+              </div>
+
+              <div class="flex-control-group">
+                <label for="aiSelect">align-items（交叉軸垂直對齊）</label>
+                <select id="aiSelect">
+                  <option value="flex-start">flex-start（靠上）</option>
+                  <option value="center" selected>center（垂直置中）</option>
+                  <option value="flex-end">flex-end（靠下）</option>
+                  <option value="stretch">stretch（延展撐滿）</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex-stage" id="flexStage" style="justify-content: center; align-items: center;">
+              <div class="flex-item">1</div>
+              <div class="flex-item">2</div>
+              <div class="flex-item">3</div>
+            </div>
+
+            <pre class="wt-code" id="flexCode" style="margin-top: 16px;">.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}</pre>
+          </div>
+
+          <!-- 2-3 Hover & Transition -->
+          <div class="wt-grid">
+            <article class="wt-card">
+              <h3>2-3. Hover 與 Transition 動畫</h3>
+              <p>將滑鼠移到下方按鈕上，體驗「微幅上浮 + 陰影」與「填色 + 放大」兩種過渡效果：</p>
+              <div class="demo-btn-row">
+                <button type="button" class="demo-lift">上浮陰影按鈕</button>
+                <button type="button" class="demo-glow">填色放大按鈕</button>
+              </div>
+            </article>
+
+            <pre class="wt-code">.btn {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s ease,
+              background-color 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(234, 88, 12, 0.3);
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. JavaScript -->
+    <section id="js-basics" class="wt-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="wt-badge">語法 03 · 互動邏輯</span>
+          <h2>JavaScript：DOM 選取、事件監聽與動態更新</h2>
+          <p>讓網頁不再只是靜態海報，而是能回應點擊、輸入與資料變化的互動應用程式。</p>
+        </div>
+
+        <div class="wt-grid">
+          <article class="wt-card">
+            <h3>3-1. 前端互動三步驟</h3>
+            <ul class="wt-list">
+              <li><strong>1. 選取元素（DOM）</strong>：用 <code>document.querySelector()</code> 找到頁面上的按鈕或文字。</li>
+              <li><strong>2. 監聽事件（Event）</strong>：用 <code>addEventListener('click', ...)</code> 等待使用者操作。</li>
+              <li><strong>3. 動態更新</strong>：透過 <code>textContent</code> 修改文字，或 <code>classList.toggle()</code> 切換 CSS 樣式。
+              </li>
+            </ul>
+
+            <div class="js-demo-box" id="jsDemoBox">
+              <div class="js-status" id="jsStatus">目前點擊次數：0 次</div>
+              <div class="js-actions">
+                <button type="button" class="btn btn-primary" id="jsCountBtn">點我 +1</button>
+                <button type="button" class="btn btn-outline" id="jsHighlightBtn">切換高亮樣式</button>
+                <button type="button" class="btn btn-outline" id="jsResetBtn">重設</button>
+              </div>
+            </div>
+          </article>
+
+          <pre class="wt-code">// 1. 選取 DOM 元素
+const box = document.querySelector('#jsDemoBox');
+const status = document.querySelector('#jsStatus');
+const countBtn = document.querySelector('#jsCountBtn');
+const highlightBtn = document.querySelector('#jsHighlightBtn');
+
+let count = 0;
+
+// 2. 監聽點擊事件並更新文字
+countBtn.addEventListener('click', () => {
+  count += 1;
+  status.textContent = `目前點擊次數：${count} 次`;
+});
+
+// 3. 切換 CSS Class 改變外觀
+highlightBtn.addEventListener('click', () => {
+  box.classList.toggle('highlighted');
+});</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 數位領航電腦教室 · HTML · CSS · JavaScript 三大核心語法</div>
+      <div class="footer-links">
+        <a href="index.html">回到首頁</a>
+        <a href="css/box.html">盒模型圖解</a>
+        <a href="#html-basics">HTML</a>
+        <a href="#css-basics">CSS</a>
+        <a href="#js-basics">JavaScript</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // 深色模式切換
+      var themeToggle = document.getElementById('themeToggle');
+      var root = document.documentElement;
+
+      function syncThemeBtn() {
+        var isDark = root.getAttribute('data-theme') === 'dark';
+        if (themeToggle) {
+          themeToggle.setAttribute('aria-pressed', String(isDark));
+        }
+      }
+
+      if (themeToggle) {
+        syncThemeBtn();
+        themeToggle.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('theme', next); } catch (e) { }
+          syncThemeBtn();
+        });
+      }
+
+      // 手機版選單切換
+      var menuToggle = document.getElementById('menuToggle');
+      var navLinks = document.getElementById('navLinks');
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', function () {
+          navLinks.classList.toggle('open');
+        });
+      }
+
+      // Flexbox 互動即時更新
+      var jcSelect = document.getElementById('jcSelect');
+      var aiSelect = document.getElementById('aiSelect');
+      var flexStage = document.getElementById('flexStage');
+      var flexCode = document.getElementById('flexCode');
+
+      function updateFlex() {
+        var jc = jcSelect.value;
+        var ai = aiSelect.value;
+        flexStage.style.justifyContent = jc;
+        flexStage.style.alignItems = ai;
+        flexCode.textContent =
+          '.container {\n' +
+          '  display: flex;\n' +
+          '  justify-content: ' + jc + ';\n' +
+          '  align-items: ' + ai + ';\n' +
+          '  gap: 12px;\n' +
+          '}';
+      }
+
+      if (jcSelect && aiSelect) {
+        jcSelect.addEventListener('change', updateFlex);
+        aiSelect.addEventListener('change', updateFlex);
+      }
+
+      // JavaScript DOM 互動實驗
+      var jsDemoBox = document.getElementById('jsDemoBox');
+      var jsStatus = document.getElementById('jsStatus');
+      var jsCountBtn = document.getElementById('jsCountBtn');
+      var jsHighlightBtn = document.getElementById('jsHighlightBtn');
+      var jsResetBtn = document.getElementById('jsResetBtn');
+      var clickCount = 0;
+
+      if (jsCountBtn && jsHighlightBtn && jsResetBtn) {
+        jsCountBtn.addEventListener('click', function () {
+          clickCount += 1;
+          jsStatus.textContent = '目前點擊次數：' + clickCount + ' 次';
+        });
+
+        jsHighlightBtn.addEventListener('click', function () {
+          jsDemoBox.classList.toggle('highlighted');
+        });
+
+        jsResetBtn.addEventListener('click', function () {
+          clickCount = 0;
+          jsStatus.textContent = '目前點擊次數：0 次';
+          jsDemoBox.classList.remove('highlighted');
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>

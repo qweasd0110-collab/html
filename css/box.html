@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS 盒模型（Box Model）4 種格式完整說明</title>
+    <style>
+        :root {
+            --bg: #f6f8fb;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --accent: #f0a500;
+            --code-bg: #1f2937;
+            --margin-bg: rgba(251, 146, 60, 0.14);
+            --margin-border: #fb923c;
+            --box-bg: #e2f7e6;
+            --content-bg: #bbf7d0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            padding: 32px 16px 64px;
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+            gap: 24px;
+        }
+
+        @media (max-width: 540px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .card-badge {
+            display: inline-block;
+            align-self: flex-start;
+            background: #fef3c7;
+            color: #92400e;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .card h2 {
+            font-size: 1.25rem;
+        }
+
+        .desc {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .formula {
+            background: #f8fafc;
+            border-left: 4px solid var(--accent);
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .formula strong {
+            color: #b45309;
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: #e5e7eb;
+            padding: 14px 16px;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 0.88rem;
+            line-height: 1.55;
+        }
+
+        .stage {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 10px;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: auto;
+            min-height: 250px;
+        }
+
+        /* 用於標示 Margin 區域的外框 */
+        .margin-guide {
+            display: inline-block;
+            background: var(--margin-bg);
+            border: 1.5px dashed var(--margin-border);
+            position: relative;
+        }
+
+        .margin-guide::before {
+            content: "margin";
+            position: absolute;
+            top: 4px;
+            left: 8px;
+            font-size: 0.72rem;
+            color: #c2410c;
+            font-weight: 700;
+        }
+
+        /* =========================================
+       格式 1：標準盒模型 (content-box)
+       ========================================= */
+        .box-standard {
+            box-sizing: content-box;
+            width: 200px;
+            height: 100px;
+            padding: 20px;
+            border: 5px solid #f0a500;
+            margin: 30px;
+            background-color: #e2f7e6;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #14532d;
+        }
+
+        /* =========================================
+       格式 2：邊框盒模型 (border-box)
+       ========================================= */
+        .box-border {
+            box-sizing: border-box;
+            width: 200px;
+            height: 100px;
+            padding: 20px;
+            border: 5px solid #f0a500;
+            margin: 30px;
+            background-color: #e2f7e6;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #14532d;
+        }
+
+        /* =========================================
+       格式 3：四邊簡寫與非對稱格式
+       ========================================= */
+        .box-asymmetric {
+            box-sizing: content-box;
+            width: 200px;
+            height: 100px;
+            padding: 10px 30px 25px 40px;
+            /* 上 右 下 左 */
+            border: 5px solid #f0a500;
+            margin: 20px 35px;
+            /* 上下 左右 */
+            background-color: #e2f7e6;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #14532d;
+        }
+
+        /* =========================================
+       格式 4：互動式分層拆解格式
+       ========================================= */
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .interactive-wrap {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 820px) {
+            .interactive-wrap {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .control-row {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 0.9rem;
+        }
+
+        .control-row label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+        }
+
+        .control-row input[type="range"] {
+            width: 100%;
+            accent-color: #ea580c;
+        }
+
+        .toggle-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .toggle-btn.active {
+            background: #ea580c;
+            color: #fff;
+            border-color: #ea580c;
+        }
+
+        .box-interactive {
+            background-color: #e2f7e6;
+            border-style: solid;
+            border-color: #f0a500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all 0.15s ease;
+        }
+
+        .content-core {
+            width: 100%;
+            height: 100%;
+            background: var(--content-bg);
+            border: 1px dashed #16a34a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #14532d;
+            text-align: center;
+            padding: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-core.is-image {
+            padding: 0;
+            border-style: solid;
+        }
+
+        .content-core img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .img-size-tag {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            background: rgba(15, 23, 42, 0.72);
+            color: #fff;
+            font-size: 0.72rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        .file-upload-row {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            margin-top: 6px;
+            font-size: 0.82rem;
+        }
+
+        .file-upload-row.show {
+            display: flex;
+        }
+
+        .file-upload-label {
+            display: inline-block;
+            padding: 5px 10px;
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .file-upload-label:hover {
+            border-color: #ea580c;
+            color: #ea580c;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+
+        .legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .swatch {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>CSS 盒模型（Box Model）4 種格式圖解</h1>
+            <p>以 <code>width: 200px</code>、<code>height: 100px</code>、<code>padding: 20px</code>、<code>border: 5px</code>、<code>margin: 30px</code>
+                為基準的對照說明</p>
+        </header>
+
+        <div class="grid">
+            <!-- 格式 1 -->
+            <section class="card">
+                <span class="card-badge">格式 1 · 預設標準盒模型</span>
+                <h2>content-box（預設值）</h2>
+                <p class="desc">
+                    瀏覽器預設為 <code>box-sizing: content-box</code>。此時設定的 <code>width</code> 與 <code>height</code>
+                    <strong>只代表內容區（Content）</strong>的大小，<code>padding</code> 與 <code>border</code> 會額外往外撐開盒子。
+                </p>
+
+                <div class="stage">
+                    <div class="margin-guide">
+                        <div class="box-standard">
+                            可視寬高：250 × 150px<br />
+                            (內容區 200 × 100)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="formula">
+                    <strong>實際計算：</strong><br />
+                    可視寬度 = 200 + (20×2) + (5×2) = <strong>250px</strong><br />
+                    可視高度 = 100 + (20×2) + (5×2) = <strong>150px</strong><br />
+                    總佔位（含 margin）= <strong>310 × 210px</strong>
+                </div>
+
+                <pre>.box {
+  box-sizing: content-box; /* 預設可省略 */
+  width: 200px;
+  height: 100px;
+  padding: 20px;
+  border: 5px solid #f0a500;
+  margin: 30px;
+  background-color: #e2f7e6;
+}</pre>
+            </section>
+
+            <!-- 格式 2 -->
+            <section class="card">
+                <span class="card-badge">格式 2 · 替代／邊框盒模型</span>
+                <h2>border-box（實務最常用）</h2>
+                <p class="desc">
+                    加上 <code>box-sizing: border-box</code> 後，<code>width</code> 與 <code>height</code>
+                    <strong>已包含內容、padding 與 border</strong>。總寬高固定不變，內容區會自動往內縮減，排版最容易控制。
+                </p>
+
+                <div class="stage">
+                    <div class="margin-guide">
+                        <div class="box-border">
+                            可視寬高：200 × 100px<br />
+                            (內容區縮為 150 × 50)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="formula">
+                    <strong>實際計算：</strong><br />
+                    可視寬度 = 固定 <strong>200px</strong>（內容剩 200 - 40 - 10 = 150px）<br />
+                    可視高度 = 固定 <strong>100px</strong>（內容剩 100 - 40 - 10 = 50px）<br />
+                    總佔位（含 margin）= <strong>260 × 160px</strong>
+                </div>
+
+                <pre>.box {
+  box-sizing: border-box;
+  width: 200px;
+  height: 100px;
+  padding: 20px;
+  border: 5px solid #f0a500;
+  margin: 30px;
+  background-color: #e2f7e6;
+}</pre>
+            </section>
+
+            <!-- 格式 3 -->
+            <section class="card full-width">
+                <span class="card-badge">格式 3 · 簡寫與四邊獨立控制</span>
+                <h2>1～4 個數值的簡寫規則（順時針：上 → 右 → 下 → 左）</h2>
+                <p class="desc">
+                    <code>padding</code> 與 <code>margin</code> 可以只寫 1 個值（四邊相同），也能用 2 個值（上下 / 左右）或 4 個值（上 / 右 / 下 /
+                    左）分別控制不同方向。
+                </p>
+
+                <div class="stage">
+                    <div class="margin-guide">
+                        <div class="box-asymmetric">
+                            上10 / 右30 / 下25 / 左40<br />
+                            可視寬：200+40+30+10 = 280px
+                        </div>
+                    </div>
+                </div>
+
+                <div class="formula">
+                    <strong>簡寫口訣：</strong><br />
+                    • <code>padding: 20px;</code> → 四邊皆 20px<br />
+                    • <code>margin: 20px 35px;</code> → 上下 20px、左右 35px<br />
+                    • <code>padding: 10px 30px 25px 40px;</code> → 順時針：上 10px、右 30px、下 25px、左 40px
+                </div>
+
+                <pre>.box {
+  width: 200px;
+  height: 100px;
+  padding: 10px 30px 25px 40px; /* 上 右 下 左 */
+  border: 5px solid #f0a500;
+  margin: 20px 35px;             /* 上下 左右 */
+  background-color: #e2f7e6;
+}</pre>
+            </section>
+
+            <!-- 格式 4 -->
+            <section class="card full-width">
+                <span class="card-badge">格式 4 · 互動式分層透視體驗</span>
+                <h2>即時調整參數，觀察盒模型四層結構變化</h2>
+                <p class="desc">
+                    拖曳左側滑桿或切換 <code>box-sizing</code> 模式，即可即時查看
+                    <strong>Content</strong>、<strong>Padding</strong>、<strong>Border</strong> 與 <strong>Margin</strong>
+                    的實際佔位變化。
+                </p>
+
+                <div class="interactive-wrap">
+                    <div class="controls">
+                        <div class="control-row">
+                            <span>box-sizing 模式</span>
+                            <div class="toggle-group">
+                                <button type="button" class="toggle-btn active"
+                                    data-mode="content-box">content-box</button>
+                                <button type="button" class="toggle-btn" data-mode="border-box">border-box</button>
+                            </div>
+                        </div>
+
+                        <div class="control-row">
+                            <span>預覽內容模式（文字 / 圖片）</span>
+                            <div class="toggle-group">
+                                <button type="button" class="toggle-btn active" data-preview="text">文字預覽</button>
+                                <button type="button" class="toggle-btn" data-preview="image">圖片預覽</button>
+                            </div>
+                            <div class="file-upload-row" id="fileUploadRow">
+                                <label class="file-upload-label" for="imgUpload">選擇本機圖片</label>
+                                <input id="imgUpload" type="file" accept="image/*" style="display:none;" />
+                                <span id="imgName" style="color:var(--muted);">預設：og-cover.png</span>
+                            </div>
+                        </div>
+
+                        <div class="control-row">
+                            <label for="wRange">width <span id="wVal">200px</span></label>
+                            <input id="wRange" type="range" min="120" max="300" value="200" />
+                        </div>
+
+                        <div class="control-row">
+                            <label for="hRange">height <span id="hVal">100px</span></label>
+                            <input id="hRange" type="range" min="60" max="180" value="100" />
+                        </div>
+
+                        <div class="control-row">
+                            <label for="pRange">padding <span id="pVal">20px</span></label>
+                            <input id="pRange" type="range" min="0" max="40" value="20" />
+                        </div>
+
+                        <div class="control-row">
+                            <label for="bRange">border <span id="bVal">5px</span></label>
+                            <input id="bRange" type="range" min="0" max="20" value="5" />
+                        </div>
+
+                        <div class="control-row">
+                            <label for="mRange">margin <span id="mVal">30px</span></label>
+                            <input id="mRange" type="range" min="0" max="50" value="30" />
+                        </div>
+
+                        <div class="formula" id="liveResult"></div>
+                    </div>
+
+                    <div>
+                        <div class="stage" style="min-height: 300px;">
+                            <div class="margin-guide">
+                                <div class="box-interactive" id="liveBox">
+                                    <div class="content-core" id="liveCore">Content</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="legend">
+                            <span><i class="swatch" style="background:#bbf7d0;border:1px dashed #16a34a;"></i>
+                                Content（內容區）</span>
+                            <span><i class="swatch" style="background:#e2f7e6;border:1px solid #86efac;"></i>
+                                Padding（內距，套用背景色）</span>
+                            <span><i class="swatch" style="background:#f0a500;"></i> Border（邊框）</span>
+                            <span><i class="swatch"
+                                    style="background:rgba(251,146,60,0.25);border:1px dashed #fb923c;"></i>
+                                Margin（外距，透明推開）</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const wRange = document.getElementById('wRange');
+            const hRange = document.getElementById('hRange');
+            const pRange = document.getElementById('pRange');
+            const bRange = document.getElementById('bRange');
+            const mRange = document.getElementById('mRange');
+            const modeBtns = document.querySelectorAll('.toggle-btn');
+            const modeBtns = document.querySelectorAll('.toggle-btn[data-mode]');
+            const previewBtns = document.querySelectorAll('.toggle-btn[data-preview]');
+            const fileUploadRow = document.getElementById('fileUploadRow');
+            const imgUpload = document.getElementById('imgUpload');
+            const imgName = document.getElementById('imgName');
+
+            const liveBox = document.getElementById('liveBox');
+            const liveCore = document.getElementById('liveCore');
+            const liveResult = document.getElementById('liveResult');
+
+            let mode = 'content-box';
+            let previewType = 'text';
+            let currentImgSrc = '../images/og-cover.png';
+
+            function update() {
+                const w = Number(wRange.value);
+                const h = Number(hRange.value);
+                const p = Number(pRange.value);
+                const b = Number(bRange.value);
+                const m = Number(mRange.value);
+
+                document.getElementById('wVal').textContent = w + 'px';
+                document.getElementById('hVal').textContent = h + 'px';
+                document.getElementById('pVal').textContent = p + 'px';
+                document.getElementById('bVal').textContent = b + 'px';
+                document.getElementById('mVal').textContent = m + 'px';
+
+                liveBox.style.boxSizing = mode;
+                liveBox.style.width = w + 'px';
+                liveBox.style.height = h + 'px';
+                liveBox.style.padding = p + 'px';
+                liveBox.style.borderWidth = b + 'px';
+                liveBox.style.margin = m + 'px';
+
+                let contentW, contentH, visibleW, visibleH;
+                if (mode === 'content-box') {
+                    contentW = w;
+                    contentH = h;
+                    visibleW = w + p * 2 + b * 2;
+                    visibleH = h + p * 2 + b * 2;
+                } else {
+                    visibleW = w;
+                    visibleH = h;
+                    contentW = Math.max(0, w - p * 2 - b * 2);
+                    contentH = Math.max(0, h - p * 2 - b * 2);
+                }
+
+                const totalW = visibleW + m * 2;
+                const totalH = visibleH + m * 2;
+
+                liveCore.innerHTML = `Content<br>${contentW} × ${contentH}px`;
+                if (previewType === 'image') {
+                    liveCore.classList.add('is-image');
+                    liveCore.innerHTML =
+                        `<img src="${currentImgSrc}" alt="盒模型圖片預覽" />` +
+                        `<span class="img-size-tag">${contentW} × ${contentH}px</span>`;
+                } else {
+                    liveCore.classList.remove('is-image');
+                    liveCore.innerHTML = `Content<br>${contentW} × ${contentH}px`;
+                }
+
+                liveResult.innerHTML =
+                    `<strong>即時計算（${mode}）：</strong><br>` +
+                    `內容區：${contentW} × ${contentH}px<br>` +
+                    `可視大小：<strong>${visibleW} × ${visibleH}px</strong><br>` +
+                    `總佔位（含 margin）：<strong>${totalW} × ${totalH}px</strong>`;
+            }
+
+            [wRange, hRange, pRange, bRange, mRange].forEach(el => {
+                el.addEventListener('input', update);
+            });
+
+            modeBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    modeBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    mode = btn.dataset.mode;
+                    update();
+                });
+            });
+
+            previewBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    previewBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    previewType = btn.dataset.preview;
+                    fileUploadRow.classList.toggle('show', previewType === 'image');
+                    update();
+                });
+            });
+
+            imgUpload.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    currentImgSrc = ev.target.result;
+                    imgName.textContent = file.name;
+                    update();
+                };
+                reader.readAsDataURL(file);
+            });
+
+            update();
+        })();
+    </script>
+</body>
+
+</html>
